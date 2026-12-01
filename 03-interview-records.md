@@ -11,6 +11,6 @@
 
 | Interviewer | Mã người tham gia | Đúng tiêu chí tuyển | Tín hiệu chính (Facts) | Liên lạc cho Ngày 19 |
 | :--- | :---: | :---: | :--- | :--- |
-| Lê Thái Dương (`2A202603415`) | `P01` | `Có / Không` | `...` | `...` |
+| Lê Thái Dương (`2A202603415`) | `P01` | `Có` | Tối T5 (~21:00) chạy code lỗi dữ liệu phải lục Discord tìm link Google Drive dataset lab coach sửa. Tuần trước làm 2 tiếng theo đề cũ do sót sửa đề ở bình luận, phải sửa gấp gần 1 tiếng, suýt trễ deadline 23:59. Đau nhất là **link tài liệu** (rải rác nhiều chỗ, dễ trôi), tiếp đến **hạn nộp**, nhẹ nhất là **lịch học** (ổn định). | `Cường · Discord: shin0030003` |
 | Đàm Hồng Thái (`2A202603927`) | `P02` | `Có / Không` | `...` | `...` |
 | `[Thành viên 3]` | `P03` | `Có / Không` | `...` | `...` |
