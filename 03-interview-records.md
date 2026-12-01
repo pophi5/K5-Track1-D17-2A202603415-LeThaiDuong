@@ -1,43 +1,16 @@
-# Chặng 3 · Interview Recording & Practice Note
+# Chặng 3 · Interview Record (Bản Tổng Hợp Nhóm)
 
-> **Luật bắt buộc:**
-> - Mỗi thành viên phỏng vấn **1 học viên ngoài nhóm** (~15 phút, có xin phép ghi âm).
-> - **Ghi Facts trước, Diễn giải sau** — tách biệt hoàn toàn lời nói/hành vi thật của user khỏi kết luận của nhóm.
-> - **Không bảo vệ giả thuyết** và **không tuyên bố đã validated** sau 3 cuộc phỏng vấn.
-> - **Lưu lại tên & liên lạc** để mời chính họ thử prototype vào Ngày 19.
-
----
-
-## Lượt phỏng vấn 1 — Interviewer: `Lê Thái Dương`
-- **Người được phỏng vấn (ngoài nhóm):** `[Họ tên]`
-- **Liên lạc (Discord / SĐT cho Ngày 19):** `[...]`
-- **Ngày giờ:** `[...]` · **Thời lượng:** `[... phút]`
-- **File / Link ghi âm:** `[...]`
-
-| Facts (Nguyên văn lời user / Hành vi đã làm / Workaround / Hậu quả) | Diễn giải của nhóm (Ủng hộ hay làm yếu H1 / H2 / nhánh khác?) |
-| :--- | :--- |
-| *(Tự điền sau khi phỏng vấn)* | *(Chỉ điền sau khi đã ghi xong cột Facts)* |
+> **Lưu ý nộp bài:** Mỗi thành viên điền bản chi tiết của lượt mình làm interviewer vào file riêng tại `interview/<MãHọcViên>-notes.md` và nộp file ghi âm (hoặc `interview/<MãHọcViên>-recording-link.md` mở quyền xem cho giảng viên/TA, không để công khai).
+> - [interview/2A202603415-notes.md](./interview/2A202603415-notes.md) — Lê Thái Dương
+> - [interview/2A202603927-notes.md](./interview/2A202603927-notes.md) — Đàm Hồng Thái
+> - [interview/TEMPLATE-notes.md](./interview/TEMPLATE-notes.md) — Mẫu cho Thành viên 3 (đổi tên theo mã học viên)
 
 ---
 
-## Lượt phỏng vấn 2 — Interviewer: `[Thành viên 2]`
-- **Người được phỏng vấn (ngoài nhóm):** `[Họ tên]`
-- **Liên lạc (Discord / SĐT cho Ngày 19):** `[...]`
-- **Ngày giờ:** `[...]` · **Thời lượng:** `[... phút]`
-- **File / Link ghi âm:** `[...]`
+## Tóm Tắt Nhanh 3 Cuộc Phỏng Vấn *(Chỉ điền sau khi hoàn thành Chặng 3)*
 
-| Facts (Nguyên văn lời user / Hành vi đã làm / Workaround / Hậu quả) | Diễn giải của nhóm (Ủng hộ hay làm yếu H1 / H2 / nhánh khác?) |
-| :--- | :--- |
-| *(Tự điền sau khi phỏng vấn)* | *(Chỉ điền sau khi đã ghi xong cột Facts)* |
-
----
-
-## Lượt phỏng vấn 3 — Interviewer: `[Thành viên 3]`
-- **Người được phỏng vấn (ngoài nhóm):** `[Họ tên]`
-- **Liên lạc (Discord / SĐT cho Ngày 19):** `[...]`
-- **Ngày giờ:** `[...]` · **Thời lượng:** `[... phút]`
-- **File / Link ghi âm:** `[...]`
-
-| Facts (Nguyên văn lời user / Hành vi đã làm / Workaround / Hậu quả) | Diễn giải của nhóm (Ủng hộ hay làm yếu H1 / H2 / nhánh khác?) |
-| :--- | :--- |
-| *(Tự điền sau khi phỏng vấn)* | *(Chỉ điền sau khi đã ghi xong cột Facts)* |
+| Interviewer | Mã người tham gia | Đúng tiêu chí tuyển | Tín hiệu chính (Facts) | Liên lạc cho Ngày 19 |
+| :--- | :---: | :---: | :--- | :--- |
+| Lê Thái Dương (`2A202603415`) | `P01` | `Có / Không` | `...` | `...` |
+| Đàm Hồng Thái (`2A202603927`) | `P02` | `Có / Không` | `...` | `...` |
+| `[Thành viên 3]` | `P03` | `Có / Không` | `...` | `...` |

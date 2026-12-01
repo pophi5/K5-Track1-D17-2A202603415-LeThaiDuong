@@ -1,46 +1,75 @@
-# Chặng 2 · Conversation Guide (Chuẩn *The Mom Test*)
+# Chặng 2 · Chuẩn Bị Phỏng Vấn (Conversation Guide)
 
-> **Mục tiêu:** Tìm bằng chứng thực tế (*Event → Behavior → Workaround → Consequence*) về cách học viên theo dõi lịch học, hạn nộp bài tập và đường dẫn tài liệu trên Discord — **tuyệt đối không giới thiệu solution hay dẫn dắt**.
-
----
-
-## 1. Big 3 Điều Nhóm Cần Học
-1. Trong 7 ngày gần nhất, lần học viên phải tìm lại hoặc suýt bỏ sót **lịch học / hạn deadline bài tập / đường dẫn tài liệu** trên Discord đã diễn ra cụ thể như thế nào?
-2. Học viên đang dùng cách gì (*workaround*) để theo dõi và lưu lại 3 loại thông tin này, và cách đó gặp vướng ở đâu?
-3. Trong 3 luồng (*lịch học*, *hạn nộp bài*, *đường dẫn tài liệu*), luồng nào thực sự tốn công hoặc gây hậu quả rõ nhất?
+> **Mục tiêu:** Chuyển Evidence Map thành một Conversation Guide ngắn, đủ để tìm bằng chứng về pain mà không mời user đánh giá solution.
 
 ---
 
-## 2. Kịch Bản Phỏng Vấn (~15 phút / lượt)
+## 1. Chốt Big 3
 
-### Bước mở đầu (1–2 phút)
-- Nói ngắn gọn: *"Mình đang tìm hiểu cách các bạn trong lớp theo dõi lịch học, hạn nộp bài tập và tài liệu hằng ngày. Không có câu trả lời đúng hay sai, bạn cứ kể đúng trải nghiệm thật nhé."*
-- **Xin phép ghi âm** trước khi bắt đầu.
-- **Ghi lại tên và tài khoản Discord / SĐT** của người được phỏng vấn để hẹn mời thử prototype ở Ngày 19.
-
-### Bộ câu hỏi chính *(KHÔNG nhắc "AI", "bot", "tóm tắt cuối ngày", "21:00", "DM")*
-1. **Bối cảnh & kênh đang dùng:**
-   *"Trong tuần vừa rồi học chương trình này, bạn thường xem lịch học, hạn nộp bài tập và link tài liệu ở đâu? Trên Discord bạn hay mở những kênh nào nhất?"*
-2. **Neo về lần gần nhất (Event):**
-   *"Kể mình nghe **lần gần nhất** bạn phải quay lại Discord để tìm một đường dẫn tài liệu, xem lại hạn nộp bài hoặc kiểm tra lịch học — lúc đó là tình huống gì?"*
-3. **Đào sâu hành vi (Behavior):**
-   *"Cụ thể lúc đó bạn đã tìm bằng cách nào (lướt kênh, gõ ô search, mở tin ghim, hay hỏi bạn)? Mất khoảng bao lâu mới thấy?"*
-4. **Cách chữa cháy (Workaround):**
-   *"Thường khi thấy giảng viên hoặc TA vừa gửi link tài liệu hoặc hạn nộp trên Discord, bạn làm gì ngay lúc đó để sau này không quên?"*
-5. **Hậu quả thực tế (Consequence):**
-   *"Trong 1–2 tuần gần đây, có lần nào bạn suýt trễ deadline, vào nhầm giờ học hoặc làm nhầm đề vì không thấy kịp thông báo không? Kể lại giúp mình lần đó nhé."*
-6. **So sánh 3 luồng (từ trải nghiệm vừa kể):**
-   *"Giữa việc theo dõi lịch học, hạn nộp bài và tìm lại link tài liệu tuần qua, việc nào làm bạn tốn công hoặc khó chịu nhất? Cụ thể là ở bước nào?"*
-
-### Câu hỏi đào sâu dự phòng *(khi user nói chung chung / đưa ra lời khen / gợi ý tính năng)*
-- Gặp nói chung chung (*Fluff*): *"Lần gần nhất chuyện đó xảy ra là hôm nào?"* · *"Bạn nhớ cụ thể lúc đó bạn bấm vào đâu không?"*
-- Gặp kể chưa hết mạch: *"Sau đó chuyện gì xảy ra tiếp?"* · *"Lúc đó bạn có thử cách nào khác chưa?"*
-- Gặp đề xuất tính năng (*Feature request*): *"Điều gì khiến bạn muốn có cách đó? Lần gần nhất bạn ước có nó là tình huống nào?"*
+| Điều cần học | Evidence cần tìm | Điều gì khiến nhóm xem lại giả thuyết? |
+| :--- | :--- | :--- |
+| **1. Mức độ có thật & lặp lại của việc tìm/theo dõi lịch học, deadline, link tài liệu trên Discord** | Một sự kiện cụ thể trong 7 ngày gần nhất mà user phải quay lại Discord tìm hoặc kiểm tra 1 trong 3 loại thông tin này, và tần suất lặp lại trong tuần. | User chủ yếu xem lịch/deadline/tài liệu ở LMS hoặc email (không phụ thuộc Discord), hoặc tuần qua không hề gặp tình huống phải đi tìm lại. |
+| **2. Rào cản thật nằm ở "trôi tin do nhiễu" (H1) hay "không lưu kịp lúc đọc" (H2)?** *(Câu hỏi đáng sợ)* | Trình tự hành vi thật lúc tin nhắn mới được gửi và lúc user cần dùng lại; các workaround đã tự tạo (ghim, lưu Notion/Zalo Cloud, chụp màn hình, hỏi bạn/TA). | User thấy kênh thông báo trên Discord rất gọn, tìm ra trong vài giây bằng thanh search và không cần dùng bất kỳ workaround nào. |
+| **3. Hậu quả thực tế & luồng nào đau nhất trong 3 luồng (lịch học – deadline – link tài liệu)** | Thời gian thực tế bị mất, lần suýt trễ/trễ deadline, vào nhầm giờ học hoặc làm nhầm đề; so sánh mức độ phiền giữa 3 luồng dựa trên sự kiện thật. | Chỉ hơi bất tiện nhẹ, chưa từng gây hậu quả đáng kể (user sống chung thoải mái), hoặc chỉ 1 trong 3 luồng thực sự có vấn đề → nhóm phải thu hẹp hoặc đổi hướng. |
 
 ---
 
-## 3. Checklist Tự Rà Soát Trước Khi Phỏng Vấn
-- [ ] Không có bất kỳ từ nào tiết lộ solution (*"AI"*, *"bot"*, *"tóm tắt"*, *"21:00"*, *"gửi DM"*).
-- [ ] Không hỏi câu dẫn dắt như *"Bạn có thấy Discord nhiều tin quá bị trôi không?"*.
-- [ ] Không hỏi câu giả định tương lai như *"Nếu có công cụ gom lại thì bạn có dùng không?"*.
-- [ ] Đã phân công rõ mỗi thành viên phỏng vấn 1 học viên **ngoài nhóm**.
+## 2. Conversation Guide
+
+- **Tiêu chí tuyển người:**
+  > Chúng tôi cần nói chuyện với người đã **phải tìm lại hoặc kiểm tra lịch học, hạn nộp bài tập hoặc đường dẫn tài liệu trên server Discord của lớp** trong vòng **7** ngày gần đây.
+
+- **Recruitment check** *(dùng để tuyển đúng người, không tính là evidence chính)*:
+  > *"Trong 7 ngày vừa qua, bạn có lần nào phải mở lại Discord lớp để xem lịch học, kiểm tra hạn nộp bài hoặc tìm lại một đường dẫn tài liệu không?"*
+
+- **Lời mở đầu** *(nói mục đích học hỏi, không nhắc solution, không xin feedback về tính năng)*:
+  > *"Chào [Tên], mình đang tìm hiểu cách các bạn trong lớp mình theo dõi lịch học, hạn nộp bài tập và tài liệu hằng ngày trong chương trình AI này. Không có câu trả lời đúng hay sai, mình chỉ muốn nghe đúng trải nghiệm thật của bạn trong tuần qua thôi. Mình xin phép ghi âm khoảng 15 phút để xem lại bài học nội bộ, không chia sẻ công khai — bạn có thoải mái không?"*
+
+- **Story opener:**
+  > *"Kể mình nghe về **lần gần nhất** bạn phải mở lại Discord lớp để tìm một đường dẫn tài liệu, xem lại hạn nộp bài tập hoặc kiểm tra lịch học?"*
+
+### Big 3 Questions
+
+| Điều cần học | Câu hỏi sẽ dùng |
+| :--- | :--- |
+| **1. Situation & hành vi tìm lại trên Discord** | *"Trong tình huống gần nhất bạn vừa kể, bạn đã tìm thông tin đó bằng cách nào — từng bước bạn bấm vào đâu, và mất khoảng bao lâu mới thấy?"* |
+| **2. Rào cản thật (H1 vs. H2) & Workaround hiện tại** | *"Thường khi thấy giảng viên hoặc TA vừa gửi lịch học, hạn nộp hay link tài liệu trên Discord, bạn làm gì ngay lúc đó để sau này không quên hoặc không phải tìm lại?"* |
+| **3. Hậu quả thực tế & so sánh 3 luồng** | *"Trong 1–2 tuần qua, có lần nào bạn suýt trễ deadline, nhầm lịch học hoặc mất công vì không tìm thấy kịp thông tin không? Giữa lịch học, hạn nộp bài và link tài liệu, cái nào làm bạn tốn công nhất và vì sao?"* |
+
+### Probe bank *(chỉ dùng khi cần đào sâu câu chuyện)*
+- *"Lúc đó chuyện gì xảy ra tiếp theo?"*
+- *"Bạn đã làm gì?"*
+- *"Vì sao bạn chọn cách đó?"*
+- *"Phần nào khó nhất?"*
+- *"Bạn đã thử cách nào khác chưa?"*
+- *"Việc đó kéo theo hậu quả gì?"*
+- *"Lần gần nhất trước đó là khi nào?"*
+
+### Ba phản xạ khi data bắt đầu lệch
+
+| User đưa ra | Phản xạ | Cách quay lại evidence |
+| :--- | :---: | :--- |
+| Lời khen | **Deflect** | Cảm ơn ngắn rồi quay lại việc họ đang làm hiện tại |
+| Câu chung chung hoặc lời hứa tương lai | **Anchor** | *"Lần gần nhất chuyện đó xảy ra là khi nào?"* |
+| Ý tưởng hoặc feature request | **Dig** | *"Điều đó giúp bạn làm được gì? Hiện tại bạn xử lý ra sao?"* |
+
+---
+
+## 3. Tự Rà Soát và Phân Công
+
+### Checklist tự rà soát (CHECKPOINT 2)
+- [x] Không có câu nào làm lộ solution (*AI, bot, tóm tắt cuối ngày, 21:00, gửi DM*).
+- [x] Không có câu nào hỏi ý kiến hoặc dự đoán tương lai (*"bạn có muốn/có dùng không"*).
+- [x] Story opener đã neo vào **“lần gần nhất”**.
+- [x] Ba câu hỏi chính nối trực tiếp với **Big 3**.
+- [x] Có ít nhất một câu hỏi có thể làm giả thuyết yếu đi (kiểm tra user có thực sự phụ thuộc Discord và có thấy phiền không).
+- [ ] Interviewee đã đáp ứng tiêu chí tuyển chưa? *(Kiểm tra trước khi vào Chặng 3)*
+- [ ] Mỗi thành viên đã biết mình sẽ phỏng vấn ai chưa? *(Điền bảng dưới)*
+
+### Phân công phỏng vấn (Chặng 3)
+
+| Thành viên (Interviewer) | Mã học viên | Người được phỏng vấn (ngoài nhóm) | Liên lạc (Discord / SĐT cho Ngày 19) |
+| :--- | :--- | :--- | :--- |
+| Lê Thái Dương | 2A202603415 | `[Điền tên]` | `[Điền liên lạc]` |
+| Đàm Hồng Thái | 2A202603927 | `[Điền tên]` | `[Điền liên lạc]` |
+| `[Thành viên 3]` | `[Mã HV 3]` | `[Điền tên]` | `[Điền liên lạc]` |

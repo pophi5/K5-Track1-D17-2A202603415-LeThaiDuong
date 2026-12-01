@@ -1,27 +1,12 @@
 # Lab Ngày 17 · Product Discovery (Làn Mở — Discord Lớp Học)
 
-- **Học viên:** Lê Thái Dương (`2A202603415`)
-- **Lớp:** K5 · Track 1 · Day 17
-- **Tên nhóm:** `[Điền tên nhóm]`
-- **Thành viên (3 người):** `1. Lê Thái Dương` · `2. [Thành viên 2]` · `3. [Thành viên 3]`
-- **Case xuyên suốt (Ngày 17 → 18 → 19):** Làn mở — *Discord lớp học: Tóm tắt lịch học, hạn nộp bài và đường dẫn tài liệu cuối ngày*
+- **Danh sách thành viên:** Xem tại [TEAM.md](./TEAM.md)
+- **Hồ sơ phỏng vấn (Chặng 3):** Xem thư mục `interview/` ([2A202603415-notes.md](./interview/2A202603415-notes.md), [2A202603927-notes.md](./interview/2A202603927-notes.md), [TEMPLATE-notes.md](./interview/TEMPLATE-notes.md))
+- **Tài liệu chi tiết từng chặng:** [01-problem-hypothesis.md](./01-problem-hypothesis.md) · [02-conversation-guide.md](./02-conversation-guide.md) · [03-interview-records.md](./03-interview-records.md) · [04-practice-reflection.md](./04-practice-reflection.md)
 
 ---
 
-## Cấu trúc tài liệu trong repo
-
-| File | Chặng | Nội dung |
-| :--- | :---: | :--- |
-| [01-problem-hypothesis.md](./01-problem-hypothesis.md) | Chặng 1 (60p) | Reverse từ Solution → Change → Actor → Situation & Job → Pain Hypotheses cạnh tranh → Evidence → Solution Parking Lot |
-| [02-conversation-guide.md](./02-conversation-guide.md) | Chặng 2 (30p) | Big 3 điều cần học, kịch bản Problem Interview chuẩn *The Mom Test* và checklist lọc câu dẫn dắt |
-| [03-interview-records.md](./03-interview-records.md) | Chặng 3 (45p) | Khung ghi chép Practice Note tách biệt **Facts** và **Diễn giải** cho 3 lượt phỏng vấn ngoài nhóm + thông tin liên lạc cho Ngày 19 |
-| [04-practice-reflection.md](./04-practice-reflection.md) | Chặng 4 (15p) | Tự soi lại sau khi nghe bản ghi và danh sách chỉnh sửa Conversation Guide trước fieldwork thật |
-
----
-
-## Mô Tả Case Làn Mở (Đúng Mẫu Đề Bài)
-
-> **Luật số 1:** Tuyệt đối **KHÔNG** cho người được phỏng vấn xem phần mô tả solution này trong Chặng 3.
+## 1. Case Đã Chọn (Làn Mở — Discord Lớp Học)
 
 ### Discord lớp học: Tóm tắt lịch học, hạn nộp bài và đường dẫn tài liệu cuối ngày
 
@@ -43,14 +28,66 @@ Trên server Discord của lớp học có chế độ “Tóm tắt cuối ngà
 
 ---
 
-## Khai Báo Sử Dụng AI
+## 2. Problem Hypothesis Brief (Kết Quả Chặng 1)
 
-- **Công cụ đã dùng:** AI assistant (Antigravity / Gemini)
-- **AI đã hỗ trợ làm gì:**
-  - Chuẩn hóa mô tả Case Làn mở trên Discord đúng mẫu đề bài (chỉ nêu solution, không lộ problem/JTBD/outcome).
-  - Gợi ý khung diễn đạt cho Chặng 1 (`01-problem-hypothesis.md`) và rà soát câu hỏi ở Chặng 2 (`02-conversation-guide.md`) để tránh dẫn dắt hoặc làm lộ solution.
-  - Tạo bộ khung tài liệu trống cho Chặng 3 và Chặng 4.
-- **Phần nhóm / học viên tự thực hiện:**
-  - Chọn nền tảng Discord và 3 luồng (*lịch học, hạn deadline bài tập, đường dẫn tài liệu*); thảo luận, chỉnh sửa và chốt giả thuyết chung của nhóm.
-  - Trực tiếp phỏng vấn 3 học viên ngoài nhóm, tự ghi âm, tự ghi chép Facts/Interview Record (`03-interview-records.md`), tự nghe lại bản ghi để viết Practice Reflection và sửa Guide cuối (`04-practice-reflection.md`).
-- **Cam kết tuân thủ luật lab:** Không dùng AI tạo dữ liệu phỏng vấn, không bịa quote, không suy diễn chi tiết user chưa nói và không viết Reflection thay cho việc tự nghe lại cuộc phỏng vấn.
+*(Chi tiết đầy đủ xem tại [01-problem-hypothesis.md](./01-problem-hypothesis.md))*
+
+- **Capability trung tính:** Giúp học viên nắm bắt đầy đủ và truy cập lại được 3 nhóm thông tin học tập quan trọng trong ngày (lịch học, hạn nộp bài tập, đường dẫn tài liệu) mà không phải tự rà soát thủ công toàn bộ luồng tin nhắn của lớp.
+- **Chuỗi Change kỳ vọng:** Solution → Học viên thấy tập trung 3 nhóm thông tin ở một chỗ → Học viên chủ động kiểm tra/mở lại trước khi học hoặc làm bài → Outcome (không bỏ sót lịch/deadline và giảm thời gian tìm tài liệu).
+- **Actor ưu tiên điều tra:** **Học viên** (bên trực tiếp chịu hậu quả nếu bỏ sót và sẵn có ngay trong lớp để phỏng vấn & test prototype Ngày 19; các actor liên quan khác: Giảng viên/TA, thành viên cùng nhóm).
+- **JTBD Hypothesis:** *"Khi kết thúc một ngày học hoặc bắt đầu ngồi vào làm bài tập của chương trình, tôi muốn nhanh chóng nắm đủ lịch học sắp tới, hạn nộp bài và mở đúng tài liệu liên quan, để có thể học và nộp bài đúng hạn mà không tốn thời gian lục lại tin nhắn hay lo bị sót thông báo."*
+- **Hai giả thuyết Pain cạnh tranh:**
+  - **Pain A (Chọn điều tra trước — Nhiễu & trôi tin):** Tin nhắn quan trọng nằm rải ở nhiều kênh Discord và bị trôi dưới lượng lớn tin nhắn thảo luận/hỏi đáp trong ngày → tốn thời gian lội tìm, bỏ sót thông báo hoặc nộp bài sát giờ.
+  - **Pain B (Cạnh tranh — Không lưu kịp lúc đọc):** Học viên đã thấy lúc mới gửi nhưng không kịp lưu lại có hệ thống → đến lúc cần làm bài phải quay lại tìm từ đầu hoặc hỏi bạn/TA.
+- **Điều kiện làm giả thuyết sai/phải sửa:** Học viên theo dõi lịch/deadline/tài liệu chủ yếu qua LMS/email chứ không phụ thuộc Discord; hoặc tìm ra trên Discord trong vài giây không thấy phiền; hoặc chỉ 1 trong 3 luồng thực sự gây pain.
+- **Solution Parking Lot (5 hướng, có hướng không dùng AI):** (1) Tóm tắt cuối ngày 21:00 qua DM *(AI)*; (2) Bot hỏi đáp `/tim-bai` trả tin nhắn gốc *(AI)*; (3) Bot phát hiện deadline/link và đẩy 1 chạm sang Google Calendar/Notion *(AI)*; (4) Tách 3 kênh chỉ-đọc `#lich-hoc`, `#deadline`, `#tai-lieu` trên Discord *(Không AI)*; (5) Bảng Notion/Google Sheet tổng hợp cố định ghim đầu server *(Không AI)*.
+
+---
+
+## 3. Conversation Guide Phiên Bản Cuối
+
+*(Hiện là bản chuẩn bị trước phỏng vấn — nhóm cập nhật lại bản cuối và ghi rõ thay đổi sau Chặng 3 & 4; chi tiết tại [02-conversation-guide.md](./02-conversation-guide.md))*
+
+- **Tiêu chí tuyển người:** Đã phải tìm lại hoặc kiểm tra lịch học, hạn nộp bài tập hoặc đường dẫn tài liệu trên server Discord của lớp trong vòng **7 ngày gần đây**.
+- **Recruitment check:** *"Trong 7 ngày vừa qua, bạn có lần nào phải mở lại Discord lớp để xem lịch học, kiểm tra hạn nộp bài hoặc tìm lại một đường dẫn tài liệu không?"*
+- **Story opener:** *"Kể mình nghe về **lần gần nhất** bạn phải mở lại Discord lớp để tìm một đường dẫn tài liệu, xem lại hạn nộp bài tập hoặc kiểm tra lịch học?"*
+- **Big 3 Questions:**
+  1. *"Trong tình huống gần nhất bạn vừa kể, bạn đã tìm thông tin đó bằng cách nào — từng bước bạn bấm vào đâu, và mất khoảng bao lâu mới thấy?"*
+  2. *"Thường khi thấy giảng viên hoặc TA vừa gửi lịch học, hạn nộp hay link tài liệu trên Discord, bạn làm gì ngay lúc đó để sau này không quên hoặc không phải tìm lại?"*
+  3. *"Trong 1–2 tuần qua, có lần nào bạn suýt trễ deadline, nhầm lịch học hoặc mất công vì không tìm thấy kịp thông tin không? Giữa lịch học, hạn nộp bài và link tài liệu, cái nào làm bạn tốn công nhất và vì sao?"*
+- **Các điểm đã sửa sau khi phỏng vấn:** *(Điền sau Chặng 4)*
+
+---
+
+## 4. Practice Reflection
+
+*(Mỗi thành viên tự nghe lại bản ghi và điền 3 câu trả lời ở Chặng 4 — xem mẫu tại [04-practice-reflection.md](./04-practice-reflection.md))*
+
+### Lê Thái Dương — `2A202603415`
+1. **Câu hỏi nào đã giúp user kể một tình huống cụ thể?** `...`
+2. **Chỗ nào mình cần làm tốt hơn ở lần phỏng vấn thật?** `...`
+3. **Sau khi phỏng vấn, nhóm đã sửa Conversation Guide ở đâu và vì sao?** `...`
+
+### Đàm Hồng Thái — `2A202603927`
+1. **Câu hỏi nào đã giúp user kể một tình huống cụ thể?** `...`
+2. **Chỗ nào mình cần làm tốt hơn ở lần phỏng vấn thật?** `...`
+3. **Sau khi phỏng vấn, nhóm đã sửa Conversation Guide ở đâu và vì sao?** `...`
+
+### `[Họ tên thành viên 3]` — `[Mã học viên 3]`
+1. **Câu hỏi nào đã giúp user kể một tình huống cụ thể?** `...`
+2. **Chỗ nào mình cần làm tốt hơn ở lần phỏng vấn thật?** `...`
+3. **Sau khi phỏng vấn, nhóm đã sửa Conversation Guide ở đâu và vì sao?** `...`
+
+---
+
+## 5. AI Support Log
+
+- **Ai dùng & dùng công cụ gì:** Lê Thái Dương (`2A202603415`) dùng trợ lý AI (Antigravity / Gemini).
+- **AI đã giúp gì:**
+  - Chuẩn hóa mô tả Case Làn mở trên Discord theo đúng mẫu đề bài (chỉ nêu solution, bảng 5 thành phần, không lộ problem/JTBD/outcome).
+  - Gợi ý khung diễn đạt cho Chặng 1 (Problem Hypothesis, 2 giả thuyết cạnh tranh, Evidence Map, Solution Parking Lot) và dựng khung Conversation Guide Chặng 2 theo đúng form *The Mom Test*.
+  - Tạo cấu trúc repo và mẫu file trống cho `TEAM.md`, `interview/*-notes.md` và Chặng 4.
+- **Điểm AI còn thiếu / hời hợt & nhóm đã tự sửa thế nào:**
+  - Ban đầu AI gợi ý chung nhiều nền tảng chat (Zalo/Slack/Discord) và đề xuất 2 luồng; nhóm đã tự chốt đúng bối cảnh thực tế của lớp là **Discord** và cụ thể hóa thành **3 luồng** (*lịch học, hạn deadline bài tập, đường dẫn tài liệu*).
+  - *(Nhóm cập nhật thêm các điểm đã tự sửa sau khi thảo luận Chặng 1–2 và sau khi phỏng vấn Chặng 3–4).*
+- **Cam kết:** Không dùng AI tạo interview data, bịa quote hay viết Practice Reflection thay cho việc tự nghe lại bản ghi.
