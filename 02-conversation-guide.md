@@ -64,13 +64,13 @@
 - [x] Story opener đã neo vào **“lần gần nhất”**.
 - [x] Ba câu hỏi chính nối trực tiếp với **Big 3** *(Lưu ý khi hỏi thật: đi đúng trình tự Recruitment check → Story opener → Câu 1 → Câu 2 → Câu 3a/3b, không nhảy cóc)*.
 - [x] Có ít nhất một câu hỏi có thể làm giả thuyết yếu đi (kiểm tra user có thực sự phụ thuộc Discord và có thấy phiền không).
-- [x] Interviewee `P01` (Cường) đã đáp ứng tiêu chí tuyển *(các thành viên còn lại kiểm tra trước khi phỏng vấn `P02`, `P03`)*.
-- [ ] Mỗi thành viên đã biết mình sẽ phỏng vấn ai chưa? *(Đã cập nhật `P01`; chờ `P02`, `P03`)*
+- [x] Interviewee cả 3 lượt (`P01` Cường, `P02` Hà Anh, `P03` Lê Xuân Hạ) đều đã được kiểm tra tiêu chí tuyển.
+- [x] Mỗi thành viên đã hoàn thành phân công phỏng vấn ở bảng dưới.
 
 ### Phân công phỏng vấn (Chặng 3)
 
 | Thành viên (Interviewer) | Mã học viên | Người được phỏng vấn (ngoài nhóm) | Liên lạc (Discord / SĐT cho Ngày 19) |
 | :--- | :--- | :--- | :--- |
 | Lê Thái Dương | 2A202603415 | Cường (`P01`) | Discord: `shin0030003` |
-| Đàm Hồng Thái | 2A202603927 | `[Điền tên]` | `[Điền liên lạc]` |
-| `[Thành viên 3]` | `[Mã HV 3]` | `[Điền tên]` | `[Điền liên lạc]` |
+| Đàm Hồng Thái | 2A202603927 | Nguyễn Hà Anh (`P02`) | Discord: `haanhasd` |
+| Phạm Quang Trường | 2A202603378 | Lê Xuân Hạ (`P03`) | Discord: `imharu666` |
