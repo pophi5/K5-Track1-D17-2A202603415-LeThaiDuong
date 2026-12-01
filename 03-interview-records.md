@@ -12,5 +12,5 @@
 | Interviewer | Mã người tham gia | Đúng tiêu chí tuyển | Tín hiệu chính (Facts) | Liên lạc cho Ngày 19 |
 | :--- | :---: | :---: | :--- | :--- |
 | Lê Thái Dương (`2A202603415`) | `P01` | `Có / Không` | `...` | `...` |
-| Đàm Hồng Thái (`2A202603927`) | `P02` | `Có / Không` | `...` | `...` |
+| Đàm Hồng Thái (`2A202603927`) | `P02` | `Có` | Gần deadline, học viên vẫn không chắc bài đã đáp ứng yêu cầu vì thiếu hướng dẫn cụ thể về định dạng nộp và độ sâu nội dung. Sự không chắc chắn xuất hiện lúc đóng gói bài và đối chiếu với đầu ra đề bài, dù còn khoảng 8 tiếng trước hạn nộp. | `Nguyễn Hà Anh. Discord : haanhasd` |
 | `[Thành viên 3]` | `P03` | `Có / Không` | `...` | `...` |
