@@ -71,5 +71,5 @@
 | Thành viên (Interviewer) | Mã học viên | Người được phỏng vấn (ngoài nhóm) | Liên lạc (Discord / SĐT cho Ngày 19) |
 | :--- | :--- | :--- | :--- |
 | Lê Thái Dương | 2A202603415 | `[Điền tên]` | `[Điền liên lạc]` |
-| Đàm Hồng Thái | 2A202603927 | `[Điền tên]` | `[Điền liên lạc]` |
+| Đàm Hồng Thái | 2A202603927 | Hà Anh `(P02)` | Discord : `haanhasd` |
 | `[Thành viên 3]` | `[Mã HV 3]` | `[Điền tên]` | `[Điền liên lạc]` |
