@@ -4,11 +4,12 @@
 
 ## 1. Danh sách 3 Micro-Prototype (dùng chung 70% bối cảnh & Data Fixture)
 
-| Option | Người phụ trách | Mức tự trị AI | Đường link trải nghiệm (Figma / GitHub Pages / HTML) | Trạng thái |
+| Option | Người phụ trách | Mức tự trị AI | Đường link trải nghiệm (GitHub Pages công khai & local) | Trạng thái |
 | :---: | :--- | :---: | :--- | :---: |
-| **Option A** | Lê Thái Dương (`2A202603415`) | Thấp (`/tim-bai`) | `[Dán link công khai Option A tại đây]` · Mở local: `prototypes/option-a/index.html` | Đã dựng Chặng 4 (chờ dán link công khai) |
-| **Option B** | Đàm Hồng Thái (`2A202603927`) | Trung bình (DM 21:00) | `[Dán link công khai Option B tại đây]` · Mở local: `prototypes/option-b/index.html` | Đã dựng Chặng 4 (chờ dán link công khai) |
-| **Option C** | Phạm Quang Trường (`2A202603378`) | Cao (Auto-Sync + Undo) | `[Dán link công khai Option C tại đây]` · Mở local: `prototypes/option-c/index.html` | Đã dựng Chặng 4 (chờ dán link công khai) |
+| **Launcher chung** | Nhóm `LeThaiDuong` | Cả 3 Option A/B/C | https://pophi5.github.io/K5-Track1-Day19-LeThaiDuong/prototypes/ (`./prototypes/index.html`) | Đã sẵn sàng |
+| **Option A** | Lê Thái Dương (`2A202603415`) | Thấp (`/tim-bai`) | https://pophi5.github.io/K5-Track1-Day19-LeThaiDuong/prototypes/option-a/ (`./prototypes/option-a/index.html`) | Đã hoàn thiện Chặng 4 |
+| **Option B** | Đàm Hồng Thái (`2A202603927`) | Trung bình (DM 21:00) | https://pophi5.github.io/K5-Track1-Day19-LeThaiDuong/prototypes/option-b/ (`./prototypes/option-b/index.html`) | Đã hoàn thiện Chặng 4 |
+| **Option C** | Phạm Quang Trường (`2A202603378`) | Cao (Auto-Sync + Undo) | https://pophi5.github.io/K5-Track1-Day19-LeThaiDuong/prototypes/option-c/ (`./prototypes/option-c/index.html`) | Đã hoàn thiện Chặng 4 |
 
 ## 2. Thứ tự luân phiên trải nghiệm A / B / C (Chặng 6)
 Mỗi tester (đã phỏng vấn ở Ngày 17) đều trải nghiệm **trọn bộ cả 3 prototype A, B, C** theo thứ tự xoay vòng để chống thiên kiến thứ tự:

@@ -25,9 +25,9 @@
 
 | Option | Cơ chế vận hành | Mức tự trị AI | Phân quyền Người – AI | Link Prototype |
 | :---: | :--- | :---: | :--- | :--- |
-| **Option A** | **Tra cứu theo lệnh `/tim-bai`** *(Pull / User-Led)* | **Thấp** (Im lặng chờ) | Học viên chủ động gõ lệnh khi ngồi làm bài → AI lọc 3 kênh & thread trả link tài liệu + bản sửa đề kèm link tin gốc. | `[Dán link Option A / xem prototype-link.md]` |
-| **Option B** | **Bản tóm tắt 21:00 qua DM + Duyệt lưu** *(Digest & Review)* | **Trung bình** (Hỏi trước) | 21:00 AI tự gom tài liệu/bản sửa/deadline trong ngày gửi DM bản nháp → Học viên xem trước, sửa/chọn lưu hoặc bỏ qua. | `[Dán link Option B / xem prototype-link.md]` |
-| **Option C** | **Tự động đồng bộ Bảng Bài Tập + Cảnh báo Diff & Undo** *(Auto-Sync)* | **Cao** (Tự làm + hoàn tác) | Khi Labcoach gửi bản sửa đề/dataset v2 trong thread, AI tự cập nhật vào bảng bài tập + ghim cảnh báo (Cũ → Mới); học viên giám sát & có nút Hoàn tác. | `[Dán link Option C / xem prototype-link.md]` |
+| **Option A** | **Tra cứu theo lệnh `/tim-bai`** *(Pull / User-Led)* | **Thấp** (Im lặng chờ) | Học viên chủ động gõ lệnh khi ngồi làm bài → AI lọc 3 kênh & thread trả link tài liệu + bản sửa đề kèm link tin gốc. | [Mở Option A](https://pophi5.github.io/K5-Track1-Day19-LeThaiDuong/prototypes/option-a/) |
+| **Option B** | **Bản tóm tắt 21:00 qua DM + Duyệt lưu** *(Digest & Review)* | **Trung bình** (Hỏi trước) | 21:00 AI tự gom tài liệu/bản sửa/deadline trong ngày gửi DM bản nháp → Học viên xem trước, sửa/chọn lưu hoặc bỏ qua. | [Mở Option B](https://pophi5.github.io/K5-Track1-Day19-LeThaiDuong/prototypes/option-b/) |
+| **Option C** | **Tự động đồng bộ Bảng Bài Tập + Cảnh báo Diff & Undo** *(Auto-Sync)* | **Cao** (Tự làm + hoàn tác) | Khi Labcoach gửi bản sửa đề/dataset v2 trong thread, AI tự cập nhật vào bảng bài tập + ghim cảnh báo (Cũ → Mới); học viên giám sát & có nút Hoàn tác. | [Mở Option C](https://pophi5.github.io/K5-Track1-Day19-LeThaiDuong/prototypes/option-c/) |
 
 ---
 
