@@ -1,6 +1,6 @@
 # Chặng 4 · Build Ba Micro-Prototype *(80 phút)*
 
-Mỗi thành viên dựng **2–3 màn hình/trạng thái** tập trung đúng vào điểm tương tác then chốt, dùng chung **70% bối cảnh Discord lớp học & bộ 6 tin nhắn mẫu (Data Fixture)** tại [../02-solution-options.md](../02-solution-options.md).
+Mỗi thành viên dựng **2–3 màn hình/trạng thái** tập trung đúng vào điểm tương tác then chốt, dùng chung **70% bối cảnh Discord lớp học & bộ 6 tin nhắn mẫu (Data Fixture)** tại [../three-option-design-sheet.md](../three-option-design-sheet.md).
 
 ## Phân công thư mục (tránh merge conflict)
 - `option-a/` — **Lê Thái Dương (`2A202603415`):** Lệnh `/tim-bai` (Tự trị thấp — Pull)
