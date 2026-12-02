@@ -8,7 +8,7 @@
 | :---: | :--- | :---: | :--- | :---: |
 | **Option A** | Lê Thái Dương (`2A202603415`) | Thấp (`/tim-bai`) | `[Dán link công khai Option A tại đây]` | Chờ hoàn thiện Chặng 4 |
 | **Option B** | Đàm Hồng Thái (`2A202603927`) | Trung bình (DM 21:00) | `[Dán link công khai Option B tại đây]` | Chờ hoàn thiện Chặng 4 |
-| **Option C** | Phạm Quang Trường (`2A202603378`) | Cao (Auto-Sync + Undo) | `[Dán link công khai Option C tại đây]` | Chờ hoàn thiện Chặng 4 |
+| **Option C** | Phạm Quang Trường (`2A202603378`) | Cao (Auto-Sync + Undo) | `[Dán link công khai Option C tại đây]` · Mở local: `prototypes/option-c/index.html` | Đã dựng Chặng 4 (chờ dán link công khai) |
 
 ## 2. Thứ tự luân phiên trải nghiệm A / B / C (Chặng 6)
 Mỗi tester (đã phỏng vấn ở Ngày 17) đều trải nghiệm **trọn bộ cả 3 prototype A, B, C** theo thứ tự xoay vòng để chống thiên kiến thứ tự:
