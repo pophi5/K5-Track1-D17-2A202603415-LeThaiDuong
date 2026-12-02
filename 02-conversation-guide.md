@@ -34,7 +34,7 @@
 | :--- | :--- |
 | **1. Situation & hành vi tìm lại trên Discord** | *"Trong tình huống gần nhất bạn vừa kể, bạn đã tìm thông tin đó bằng cách nào — từng bước bạn bấm vào đâu, và mất khoảng bao lâu mới thấy?"* |
 | **2. Rào cản thật (H1 vs. H2) & Workaround hiện tại** | *"Thường khi thấy giảng viên hoặc TA vừa gửi lịch học, hạn nộp hay link tài liệu trên Discord, bạn làm gì ngay lúc đó để sau này không quên hoặc không phải tìm lại?"* |
-| **3. Hậu quả thực tế & so sánh 3 luồng** | *"Trong 1–2 tuần qua, có lần nào bạn suýt trễ deadline, nhầm lịch học hoặc mất công vì không tìm thấy kịp thông tin không? Giữa lịch học, hạn nộp bài và link tài liệu, cái nào làm bạn tốn công nhất và vì sao?"* |
+| **3. Hậu quả thực tế & so sánh 3 luồng** *(đã tách 3a & 3b sau phỏng vấn)* | **3a:** *"Trong 1–2 tuần qua, có lần nào bạn suýt trễ deadline, nhầm lịch học hoặc mất công vì không tìm thấy kịp thông tin không?"* <br>**3b:** *"Giữa lịch học, hạn nộp bài và link tài liệu, cái nào làm bạn tốn công nhất và vì sao?"* |
 
 ### Probe bank *(chỉ dùng khi cần đào sâu câu chuyện)*
 - *"Lúc đó chuyện gì xảy ra tiếp theo?"*
@@ -44,6 +44,7 @@
 - *"Bạn đã thử cách nào khác chưa?"*
 - *"Việc đó kéo theo hậu quả gì?"*
 - *"Lần gần nhất trước đó là khi nào?"*
+- *"Với link tài liệu hoặc bản sửa đề nằm trong thread/bình luận, bình thường bạn phát hiện ra nó bằng cách nào?"* *(bổ sung sau lượt phỏng vấn `P01`)*
 
 ### Ba phản xạ khi data bắt đầu lệch
 
@@ -61,15 +62,15 @@
 - [x] Không có câu nào làm lộ solution (*AI, bot, tóm tắt cuối ngày, 21:00, gửi DM*).
 - [x] Không có câu nào hỏi ý kiến hoặc dự đoán tương lai (*"bạn có muốn/có dùng không"*).
 - [x] Story opener đã neo vào **“lần gần nhất”**.
-- [x] Ba câu hỏi chính nối trực tiếp với **Big 3**.
+- [x] Ba câu hỏi chính nối trực tiếp với **Big 3** *(Lưu ý khi hỏi thật: đi đúng trình tự Recruitment check → Story opener → Câu 1 → Câu 2 → Câu 3a/3b, không nhảy cóc)*.
 - [x] Có ít nhất một câu hỏi có thể làm giả thuyết yếu đi (kiểm tra user có thực sự phụ thuộc Discord và có thấy phiền không).
-- [ ] Interviewee đã đáp ứng tiêu chí tuyển chưa? *(Kiểm tra trước khi vào Chặng 3)*
-- [ ] Mỗi thành viên đã biết mình sẽ phỏng vấn ai chưa? *(Điền bảng dưới)*
+- [x] Interviewee cả 3 lượt (`P01` Cường, `P02` Hà Anh, `P03` Lê Xuân Hạ) đều đã được kiểm tra tiêu chí tuyển.
+- [x] Mỗi thành viên đã hoàn thành phân công phỏng vấn ở bảng dưới.
 
 ### Phân công phỏng vấn (Chặng 3)
 
 | Thành viên (Interviewer) | Mã học viên | Người được phỏng vấn (ngoài nhóm) | Liên lạc (Discord / SĐT cho Ngày 19) |
 | :--- | :--- | :--- | :--- |
-| Lê Thái Dương | 2A202603415 | `[Điền tên]` | `[Điền liên lạc]` |
-| Đàm Hồng Thái | 2A202603927 | `[Điền tên]` | `[Điền liên lạc]` |
-| `[Thành viên 3]` | `[Mã HV 3]` | `[Điền tên]` | `[Điền liên lạc]` |
+| Lê Thái Dương | 2A202603415 | Cường (`P01`) | Discord: `shin0030003` |
+| Đàm Hồng Thái | 2A202603927 | Nguyễn Hà Anh (`P02`) | Discord: `haanhasd` |
+| Phạm Quang Trường | 2A202603378 | Lê Xuân Hạ (`P03`) | Discord: `imharu666` |
