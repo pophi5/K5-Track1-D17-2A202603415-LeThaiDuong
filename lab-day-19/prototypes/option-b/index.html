@@ -23,6 +23,14 @@
     .edit-field label { color:#c9cdfb; font-size:12px; font-weight:600; }
     .edit-field textarea { width:100%; min-height:70px; resize:vertical; border:1px solid var(--border); border-radius:6px; padding:9px; color:var(--text); background:var(--bg-input); font:inherit; }
     .state-card { text-align:center; padding:36px 20px; }
+    .decision-table { margin-top:18px; padding:18px; background:var(--bg-card); border:1px solid var(--border); border-radius:9px; }
+    .decision-table h2 { margin:0 0 6px; font-size:18px; }
+    .decision-table > p { margin:0 0 12px; color:var(--text-muted); font-size:12px; }
+    .table-wrap { overflow-x:auto; }
+    .decision-table table { width:100%; border-collapse:collapse; font-size:12px; min-width:620px; }
+    .decision-table th, .decision-table td { padding:9px; border:1px solid var(--border); text-align:left; vertical-align:top; }
+    .decision-table th { color:#c9cdfb; background:var(--bg-input); }
+    .distance-rule { margin-top:12px; padding:10px; border-left:3px solid var(--warn-border); background:var(--warn-bg); font-size:12px; }
     .state-card h2 { margin:8px 0; }
     .state-icon { font-size:34px; }
     .discord-shell { height:calc(100vh - 52px); }
@@ -99,7 +107,13 @@
         <div class="digest-row warn"><div class="row-head"><span class="badge badge-warn">⚠ Chưa xác thực · Chưa có TA xác nhận</span><button class="source-chip" onclick="viewSource('msg-6')">#chat-buoi-hoc · 18:10 · Học viên</button></div><p>Có tin hỏi hạn nộp có thể dời sang thứ Bảy. Đây là trao đổi của học viên, chưa được xác nhận; hạn chính thức vẫn là <strong>23:59 thứ Sáu</strong>.</p></div>
         <div class="muted">Mỗi mục dẫn tới tin gốc để bạn đối chiếu. AI không tự đổi hạn nộp hoặc ghi đè ghi chú.</div>
         <div class="actions">${editing ? `<button class="btn btn-primary" onclick="finishEdit()">Xong chỉnh sửa</button><button class="btn" onclick="editing=false;render()">Hủy sửa</button>` : `<button class="btn" onclick="editing=true;render()">✎ Chỉnh sửa</button><button class="btn btn-success" onclick="confirmSave()">✓ Lưu bản tóm tắt</button><button class="btn btn-danger" onclick="skipDigest()">Bỏ qua</button>`}</div>
-        ${editing ? `<div class="muted">Chỉnh sửa xong, xem lại nội dung rồi mới lưu.</div>` : ""}</div></div>`;
+         ${editing ? `<div class="muted">Chỉnh sửa xong, xem lại nội dung rồi mới lưu.</div>` : ""}</div>
+         <section class="decision-table" aria-labelledby="decision-title"><h2 id="decision-title">Human–AI Decision Table · Option B</h2><p>AI soạn bản nháp và đưa bằng chứng; học viên giữ quyền quyết định nội dung được lưu.</p><div class="table-wrap"><table><thead><tr><th>Trụ cột</th><th>AI làm</th><th>Học viên kiểm soát</th><th>Biểu hiện trong prototype</th></tr></thead><tbody>
+         <tr><th>Minh bạch & truy xuất</th><td>Gắn mỗi mục với kênh, thời điểm, người gửi và tin gốc.</td><td>Mở nguồn để đối chiếu trước khi tin hoặc lưu.</td><td>Nút nguồn cạnh từng mục; thời gian tổng hợp 00:00–21:00 được nêu rõ.</td></tr>
+         <tr><th>Quyền chủ động</th><td>Đề xuất phân loại/tóm tắt, không tự lưu hay tự sửa ghi chú.</td><td>Chỉnh sửa, xác nhận lưu hoặc bỏ qua.</td><td>Ba lựa chọn riêng; bước lưu cần xác nhận lần cuối.</td></tr>
+         <tr><th>Trách nhiệm & khả năng sửa</th><td>Giữ nguyên hạn chính thức, không biến suy đoán thành thông báo.</td><td>Kiểm tra bản cuối và quyết định ghi vào mục Lab.</td><td>Hạn chính thức vẫn là thứ Sáu; nội dung có thể sửa trước khi lưu.</td></tr>
+         <tr><th>Tin cậy có điều kiện</th><td>Nêu rõ độ chắc chắn và cảnh báo nguồn chưa được xác nhận.</td><td>Đánh giá cảnh báo, kiểm tra nguồn hoặc không lưu.</td><td>Tin học viên hỏi về thứ Bảy được gắn nhãn “Chưa xác thực”.</td></tr>
+         </tbody></table></div><div class="distance-rule"><strong>Distance Check:</strong> Tin từ Labcoach/TA trong kênh thông báo hoặc thread có khoảng cách thấp tới nguồn có thẩm quyền. Tin học viên trong chat có khoảng cách cao hơn; chỉ được trình bày như tín hiệu chưa xác thực, không thay đổi hạn chính thức. Nếu thiếu nguồn/không rõ người gửi, AI phải giữ trạng thái chưa xác thực và yêu cầu người dùng đối chiếu.</div></section></div>`;
     }
     function field(key, value) {
       return editing ? `<div class="edit-field"><label for="edit-${key}">Nội dung</label><textarea id="edit-${key}">${escapeHtml(value)}</textarea></div>` : `<p>${escapeHtml(value)}</p>`;
@@ -108,8 +122,8 @@
     function finishEdit() { ["dataset","requirement","deadline"].forEach(k => edited[k] = document.getElementById(`edit-${k}`).value.trim() || edited[k]); editing=false; render(); }
     function confirmSave() {
       document.getElementById("modal-title").textContent = "Lưu bản tóm tắt này?";
-      document.getElementById("modal-body").innerHTML = "<p>Bản đã xem trước và chỉnh sửa sẽ được lưu vào mục Lab Tuần 4. Tin đồn về hạn thứ Bảy vẫn được giữ nhãn <strong>Chưa xác thực</strong>.</p>";
-      document.getElementById("modal-actions").innerHTML = `<button class="btn" onclick="closeModal()">Quay lại xem</button><button class="btn btn-success" onclick="view='saved';closeModal();render()">Xác nhận lưu</button>`;
+      document.getElementById("modal-body").innerHTML = "<p>Bạn muốn lưu bản tóm tắt này vào mục Lab Tuần 4 chứ?</p><p>AI sẽ lưu các mục bạn vừa xem/chỉnh sửa. Tin hỏi hạn thứ Bảy vẫn mang nhãn <strong>Chưa xác thực</strong> và không ghi đè hạn chính thức 23:59 thứ Sáu.</p><p class='muted'>Hãy mở tin gốc để đối chiếu nếu bạn chưa chắc về nguồn.</p>";
+      document.getElementById("modal-actions").innerHTML = `<button class="btn" onclick="closeModal()">Chưa, quay lại xem</button><button class="btn btn-success" onclick="view='saved';closeModal();render()">Có, xác nhận lưu</button>`;
       document.getElementById("modal").classList.add("open");
     }
     function skipDigest() { view="skipped"; editing=false; render(); }

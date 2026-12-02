@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ 3 Micro-Prototype A/B/C — Nhóm LeThaiDuong</title>
+  <link rel="stylesheet" href="./shared/discord-base.css" />
+  <style>
+    .wrap { max-width: 860px; margin: 32px auto; padding: 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .card h3 { margin: 0; font-size: 16px; }
+    .card p { margin: 0; font-size: 13px; color: var(--text-muted); flex: 1; }
+    .session-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    a.btn { text-decoration: none; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge badge-option">Lab Ngày 19 · Nhóm LeThaiDuong</span>
+    <h1 style="margin: 10px 0 4px;">Bộ 3 Micro-Prototype A / B / C (Discord Lớp Học)</h1>
+    <p style="color: var(--text-muted); margin: 0;">Cùng 70% bối cảnh <code>[L34] AI20K Build Phase - Cohort 5</code> &amp; bộ 6 tin nhắn mẫu — khác biệt rõ ở mức tự trị Người–AI.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge badge-step">Tự trị thấp · Pull</span>
+        <h3>Option A · Lệnh <code>/tim-bai</code></h3>
+        <p>AI im lặng chờ lệnh; học viên chủ động gõ lệnh để quét 3 kênh &amp; thread, có nút Stop &amp; Fallback.</p>
+        <a class="btn btn-primary" href="./option-a/index.html">Mở Option A →</a>
+      </div>
+      <div class="card">
+        <span class="badge badge-step">Tự trị trung bình · Digest</span>
+        <h3>Option B · DM Tóm tắt 21:00</h3>
+        <p>Bot gửi bản nháp lúc 21:00 vào DM; học viên xem trước, chỉnh sửa, chọn Lưu hoặc Bỏ qua.</p>
+        <a class="btn btn-primary" href="./option-b/index.html">Mở Option B →</a>
+      </div>
+      <div class="card">
+        <span class="badge badge-step">Tự trị cao · Auto-Sync</span>
+        <h3>Option C · Tự động đồng bộ + Undo</h3>
+        <p>AI tự cập nhật bản sửa đề/dataset v2 vào Bảng Bài Tập kèm Diff (Cũ → Mới) &amp; Hoàn tác 1 chạm.</p>
+        <a class="btn btn-primary" href="./option-c/index.html">Mở Option C →</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <strong style="font-size: 14px;">Thứ tự luân phiên 3 phiên test (Chặng 6)</strong>
+      <div class="session-row">
+        <span class="badge badge-step">Phiên 1 (Dương ↔ P01 Cường): A → B → C</span>
+        <span class="badge badge-step">Phiên 2 (Thái ↔ P02 Hà Anh): B → C → A</span>
+        <span class="badge badge-step">Phiên 3 (Trường ↔ P03 Xuân Hạ): C → A → B</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
