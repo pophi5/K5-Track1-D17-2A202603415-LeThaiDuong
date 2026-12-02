@@ -1,38 +1,35 @@
 # Group Feedback Synthesis & Next Change — Lab Ngày 19 (`LeThaiDuong`)
 
-> **Tổng hợp từ 3 phiên test độc lập:** [P01 — 2A202603415](./prototype-feedback-2A202603415.md) · [P02 — 2A202603927](./prototype-feedback-2A202603927.md) · [P03 — 2A202603378](./prototype-feedback-2A202603378.md)
+> **Tổng hợp 20 phút sau 3 phiên kiểm thử độc lập:** [Feedback 1 — 2A202603415](./prototype-feedback-2A202603415.md) · [Feedback 2 — 2A202603927](./prototype-feedback-2A202603927.md) · [Feedback 3 — 2A202603378](./prototype-feedback-2A202603378.md)
 
 ---
 
-## 1. Bảng So Sánh 3 Phiên Kiểm Thử *(Chỉ điền Facts sau Chặng 6)*
+## 1. Bảng Tổng Hợp Phản Hồi Toàn Đội *(Chỉ điền dữ kiện thực tế sau Chặng 6)*
 
-| Tiêu chí quan sát | Phiên 1 — `P01` Cường (`A→B→C`) | Phiên 2 — `P02` Nguyễn Hà Anh (`B→C→A`) | Phiên 3 — `P03` Lê Xuân Hạ (`C→A→B`) |
-| :--- | :--- | :--- | :--- |
-| **Option tester hoàn thành mượt nhất** | `...` | `...` | `...` |
-| **Điểm ngập ngừng / hiểu nhầm lớn nhất** | `...` | `...` | `...` |
-| **Có kiểm tra link tin gốc / nhãn bất định không?** | `...` | `...` | `...` |
-| **Có tìm thấy & dùng nút Edit / Undo / Fallback không?** | `...` | `...` | `...` |
-| **Sự đánh đổi tester chấp nhận / từ chối** | `...` | `...` | `...` |
-
----
-
-## 2. Quy Luật Hành Vi Lặp Lại (Patterns Across 3 Sessions)
-1. **Pattern 1:** `*(Ví dụ: Cả 3/3 tester đều dừng lại kiểm tra link tin gốc ở mục deadline mập mờ...)*`
-2. **Pattern 2:** `...`
-3. **Pattern 3:** `...`
+| Nội dung đối chiếu | Feedback 1 (`P01` Cường · `A→B→C`) | Feedback 2 (`P02` Hà Anh · `B→C→A`) | Feedback 3 (`P03` Xuân Hạ · `C→A→B`) | Quy luật lặp lại (Pattern) hoặc Điểm đối lập |
+| :--- | :--- | :--- | :--- | :--- |
+| **First Action:** Điểm chạm đầu tiên | `...` | `...` | `...` | `...` |
+| **Major Breakdown:** Điểm tắc nghẽn lớn nhất | `...` | `...` | `...` | `...` |
+| **Control Taken:** Cách người dùng lấy lại quyền kiểm soát | `...` | `...` | `...` | `...` |
+| **Selected Option:** Phương án được chọn | `Option ...` | `Option ...` | `Option ...` | `...` |
+| **Key Trade-off:** Sự đánh đổi then chốt | `...` | `...` | `...` | `...` |
 
 ---
 
-## 3. Quyết Định Next Change Của Nhóm *(Chuẩn mực kết luận khoa học)*
-> *(Mẫu chuẩn: "Với Hypothesis Problem này, nhóm đã thử nghiệm ba hướng giải quyết đối lập A/B/C. Người dùng thực tế đã thao tác `[hành vi A]` và gặp trở ngại ở `[điểm B]`, do đó ở vòng phát triển tiếp theo nhóm quyết định sẽ `[1 Next Change cụ thể]`.")*
+## 2. Quyết Định Hành Động Tiếp Theo Của Cả Nhóm *(Chuẩn mực kết luận khoa học)*
 
-- **Next Change duy nhất nhóm chốt:** `...`
-- **Vì sao chọn thay đổi này (bằng chứng từ 3 phiên):** `...`
+- **Đúng MỘT Next Change duy nhất nhóm thống nhất chốt cho vòng tiếp theo:**
+  > *(Mẫu chuẩn: "Với Hypothesis Problem này, nhóm đã thử nghiệm ba hướng giải quyết đối lập A/B/C. Người dùng thực tế đã thao tác `[hành vi A]` và gặp trở ngại ở `[điểm B]`, do đó ở vòng phát triển tiếp theo nhóm quyết định sẽ `[1 Next Change cụ thể]`.")*
+  > `...`
+
+- **Dữ kiện thực tế cụ thể từ 3 cuộc thử nghiệm dẫn dắt nhóm đến quyết định này:**
+  > `...`
+
+- **Điều quan trọng vẫn CHƯA THỂ CHỨNG MINH ĐƯỢC (Still Unproven) sau 3 phiên test:**
+  1. `*(Ví dụ: Chưa kiểm chứng được tần suất duy trì sử dụng thật qua 2–4 tuần học trên Discord thực tế.)*`
+  2. `*(Ví dụ: Chưa kiểm chứng độ chính xác trích xuất của AI trên dòng chat nhiều tiếng lóng, ảnh chụp màn hình hoặc file đính kèm ngoài Google Drive.)*`
+  3. `...`
 
 ---
 
-## 4. Những Ẩn Số Còn Lại (Still Unproven)
-*(Ghi rõ điều 3 phiên test ngắn với dữ liệu giả lập CHƯA thể chứng minh — tuyệt đối không tuyên bố giải pháp đã được validated)*
-1. `*(Ví dụ: Chưa kiểm chứng được mức độ duy trì thói quen mở bản tóm tắt/bảng bài tập sau 2–4 tuần học thật.)*`
-2. `*(Ví dụ: Chưa đo được tỉ lệ lọc nhầm thực tế của AI trên dòng chat Discord nhiều tiếng lóng/ảnh chụp màn hình của lớp.)*`
-3. `...`
+> **GATE 5 — Learning, Not Praise:** Chưa mở khóa *(hoàn thành đủ 3 phiếu Feedback độc lập + điền bảng tổng hợp trên sau khi test thật với `P01`, `P02`, `P03`)*.

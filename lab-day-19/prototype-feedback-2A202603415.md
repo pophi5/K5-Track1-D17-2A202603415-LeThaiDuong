@@ -1,35 +1,33 @@
 # Prototype Feedback Note — Lê Thái Dương (`2A202603415`)
 
-- **Facilitator:** Lê Thái Dương (`2A202603415`)
-- **Tester (mời lại từ Ngày 17):** `P01` — Cường (`Discord: shin0030003`)
-- **Thứ tự trải nghiệm:** `Option A → Option B → Option C`
-- **Thời lượng phiên test:** `~20 phút` *(không giải thích mớm lời, không hỏi câu "Bạn có thích không?")*
+- **Họ tên người phỏng vấn (Facilitator):** Lê Thái Dương (`2A202603415`)
+- **Tester / Bối cảnh:** `P01` — Cường (`Discord: shin0030003`) · Học viên lớp AI, thường làm bài tối sau khi bận ban ngày
+- **Thứ tự trải nghiệm:** `Option A → Option B → Option C` · **Thời lượng:** `~20 phút`
+- **Relevant Context Check:** `*(Ghi ngắn gọn câu trả lời xác thực bối cảnh trong 2 phút đầu)*`
 
 ---
 
-## 1. Quan sát hành vi từng Option *(Fact-First: bấm gì, ngập ngừng ở đâu, nói nguyên văn gì)*
+## 1. Bảng Quan Sát Hành Vi Thực Tế *(Fact-First — không mớm lời)*
 
-### Option A (`/tim-bai` — Tự trị thấp)
-- **Hành vi thực tế đã quan sát (Facts):** `...`
-- **Điểm ngập ngừng / hiểu nhầm:** `...`
-- **Cách tương tác với minh chứng (link gốc / nhãn bất định) & nút kiểm soát (Stop / Fallback):** `...`
-- **Exact quote:** `"..."`
-
-### Option B (DM Tóm tắt 21:00 — Tự trị trung bình)
-- **Hành vi thực tế đã quan sát (Facts):** `...`
-- **Điểm ngập ngừng / hiểu nhầm:** `...`
-- **Cách tương tác với Preview / Edit / Lưu / Bỏ qua & cảnh báo chưa xác thực:** `...`
-- **Exact quote:** `"..."`
-
-### Option C (Tự động đồng bộ + Undo — Tự trị cao)
-- **Hành vi thực tế đã quan sát (Facts):** `...`
-- **Điểm ngập ngừng / hiểu nhầm:** `...`
-- **Cách tương tác với thẻ Diff (Cũ → Mới), hộp Độ tự tin thấp & nút Hoàn tác (Undo):** `...`
-- **Exact quote:** `"..."`
+| Tiêu điểm quan sát hành vi | Ghi chép chi tiết hành vi thực tế (Fact-First) |
+| :--- | :--- |
+| **First Action** *(Tester bấm vào đâu, nhìn vào đâu đầu tiên ở A / B / C?)* | `...` |
+| **Hesitation / Misunderstanding** *(Chỗ nào dừng > 3 giây, lúng túng hoặc hiểu nhầm?)* | `...` |
+| **Evidence Checking** *(Có bấm xem chip nguồn trích dẫn / đọc cảnh báo vàng "Chưa xác thực" không?)* | `...` |
+| **Control & Recovery** *(Dùng nút nào — Edit / Stop / Undo / Fallback — khi muốn sửa hoặc kiểm tra lại?)* | `...` |
+| **Selected Option** *(Phương án được tester lựa chọn)* | `Option [ A / B / C ]` |
+| **Trade-offs** *(Lý do chọn và sự đánh đổi tester sẵn sàng chấp nhận)* | `...` |
+| **Counter-evidence** *(Dữ kiện bất ngờ đi ngược lại kỳ vọng ban đầu của nhóm)* | `...` |
 
 ---
 
-## 2. So sánh sự đánh đổi (Trade-off) & Bài học từ phiên `P01`
-- **Tester chọn hướng nào để dùng thật & chấp nhận đánh đổi gì?** `...`
-- **Điều bất ngờ / trái kỳ vọng của nhóm:** `...`
-- **Đề xuất 1 chỉnh sửa nhỏ từ phiên này (mang vào họp tổng hợp 20 phút):** `...`
+## 2. Bóc Tách 4 Tầng Tư Duy Sư Phạm *(Điền ở phút 18–20)*
+
+1. **OBSERVED (Quan sát khách quan thuần túy — exact quote & thao tác bấm, không suy đoán):**
+   > `...`
+2. **INTERPRETED (Diễn giải nguyên nhân tâm lý, rào cản nhận thức hoặc kỳ vọng):**
+   > `...`
+3. **DECIDED — NEXT CHANGE (Quyết định chỉnh sửa cụ thể đề xuất cho vòng sau):**
+   > `...`
+4. **STILL UNPROVEN (Điều vẫn chưa thể chứng minh chỉ sau phiên thử nghiệm này):**
+   > `...`
