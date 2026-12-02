@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option C (Tự động đồng bộ + Undo) — Micro-Prototype · Nhóm LeThaiDuong</title>
+  <link rel="stylesheet" href="../shared/discord-base.css" />
+  <style>
+    /* ===== Option C specific (30% variable) ===== */
+    .board-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(35, 165, 90, 0.16);
+      border: 1px solid var(--green);
+      color: #b7f5cf;
+      padding: 8px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .board-btn:hover { background: rgba(35, 165, 90, 0.28); color: #fff; }
+
+    /* Auto-sync bot notification (Screen 1) */
+    .autosync-notice {
+      background: rgba(35, 165, 90, 0.12);
+      border: 1px solid var(--green);
+      border-left: 4px solid var(--green);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .autosync-notice .who { display: flex; align-items: center; gap: 8px; }
+
+    /* Bottom status bar */
+    .status-bar {
+      padding: 12px 18px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(35, 165, 90, 0.16);
+      border: 1px solid var(--green);
+      color: #b7f5cf;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-pill.paused {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: #f0b232;
+    }
+
+    /* ===== Board view (Screen 2/3) ===== */
+    .board-wrap {
+      padding: 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .board-title { font-size: 16px; font-weight: 700; }
+    .expectation-banner {
+      background: rgba(88, 101, 242, 0.12);
+      border: 1px solid var(--brand);
+      border-left: 4px solid var(--brand);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #c9cdfb;
+    }
+    .sync-card {
+      background: #232428;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .sync-card.undone {
+      border-color: #72767d;
+      opacity: 0.82;
+    }
+    .sync-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sync-card-title { font-weight: 700; }
+    .diff-box {
+      background: #2b2d31;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .diff-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+    .diff-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .diff-tag.old { background: rgba(218, 55, 60, 0.18); color: #ff8a8d; }
+    .diff-tag.new { background: rgba(35, 165, 90, 0.2); color: #3ba55c; }
+    .diff-old { text-decoration: line-through; color: #ff8a8d; }
+    .diff-new { color: #b7f5cf; font-weight: 600; }
+    .diff-note { font-size: 12px; color: var(--text-muted); }
+    .sync-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .lock-card {
+      background: #232428;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .check-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .check-box-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: #f0b232;
+      margin-bottom: 6px;
+    }
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .done-banner {
+      background: rgba(35, 165, 90, 0.16);
+      border: 1px solid var(--green);
+      color: #b7f5cf;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .source-chip {
+      background: #383a40;
+      border: 1px solid #4e5058;
+      color: #c9cdfb;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .source-chip:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    /* Version history list */
+    .version-item {
+      padding: 8px 10px;
+      border-left: 3px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .version-item.undo { border-color: var(--danger); }
+    .version-item.sync { border-color: var(--green); }
+    .version-item.init { border-color: var(--brand); }
+    .version-time { font-size: 11px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <!-- Self-guided Top Banner + Reset Path -->
+  <header class="task-banner">
+    <div class="task-info">
+      <span class="badge badge-option">Option C · Tự động đồng bộ + Undo</span>
+      <span id="step-indicator" class="badge badge-step">Màn 1/3 · Bối cảnh chung</span>
+      <span id="task-text" style="font-size:13px; color:#dbdee1;"></span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="resetPrototype()">↻ Reset về ban đầu</button>
+    </div>
+  </header>
+
+  <div class="discord-shell">
+    <!-- Left Channel Sidebar (70% Invariant) -->
+    <aside class="sidebar">
+      <div class="server-header">
+        AI.20K · Cohort 5
+        <div class="server-sub" id="scenario-time">Thứ Năm · 21:00</div>
+      </div>
+      <div class="channel-group">
+        <!-- Option C critical entry: AI auto-synced board -->
+        <button class="board-btn" onclick="openBoard()">
+          <span>📋 Bảng Bài Tập Cá Nhân</span>
+          <span style="font-size:11px;">đã đồng bộ ✓</span>
+        </button>
+        <div class="channel-group-title">Kênh lớp học (3 kênh)</div>
+        <div id="channel-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main Discord Pane -->
+    <main class="main-pane">
+      <div class="channel-header">
+        <div>
+          <div class="channel-title" id="active-channel-name"># thong-bao</div>
+          <div class="channel-desc" id="active-channel-desc"></div>
+        </div>
+        <span class="badge badge-step" id="pane-state-badge">AI đang chạy nền</span>
+      </div>
+
+      <!-- Messages + Board area -->
+      <div class="messages-area" id="messages-area"></div>
+
+      <!-- Bottom Status Bar (Option C critical interaction) -->
+      <div class="status-bar">
+        <span class="status-pill" id="status-pill">🤖 Auto-Sync đang BẬT</span>
+        <span style="font-size:12px; color:var(--text-muted);" id="status-text">AI đã tự đồng bộ 3 thay đổi hôm nay (chỉ từ Labcoach/TA).</span>
+        <div style="margin-left:auto; display:flex; gap:8px;">
+          <button class="btn" id="pause-btn" onclick="togglePause()">⏸ Tạm dừng tự đồng bộ</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Evidence Source Viewer / Edit / Version History -->
+  <div id="modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="modal-title">Tin nhắn gốc</strong>
+        <button class="btn" onclick="closeModal()">Đóng</button>
+      </div>
+      <div id="modal-body" style="color:#dbdee1; font-size:13px;"></div>
+    </div>
+  </div>
+
+  <script src="../shared/fixture.js"></script>
+  <script>
+    let view = "channels"; // channels | board
+    let activeChannel = "thong-bao";
+    let paused = false;
+    let hasInteracted = false;
+
+    const fixture = window.LAB19_FIXTURE;
+
+    // Option C entry states (the AI auto-synced board)
+    let entries = {
+      dataset: { state: "synced" }, // synced | undone
+      muc3:    { state: "synced" },
+    };
+
+    let versionHistory = [
+      { type: "init", time: "09:00", text: "Khởi tạo Bảng Bài Tập Lab Tuần 4 với hạn nộp 23:59 thứ Sáu (từ #thong-bao · Labcoach Minh)." },
+      { type: "sync", time: "14:20", text: "AI tự đồng bộ \"Yêu cầu Mục 3\" → đổi cột phân tích sang dữ liệu sau lọc nhiễu (Labcoach Minh, Thread #12)." },
+      { type: "sync", time: "16:30", text: "AI tự đồng bộ \"Dataset\" → dataset_v2_fixed.csv (Labcoach Minh, #hoi-dap-lab)." },
+    ];
+
+    document.getElementById("task-text").textContent = fixture.scenario.taskText;
+    document.getElementById("scenario-time").textContent = fixture.scenario.timeLabel;
+
+    function renderChannels() {
+      const list = document.getElementById("channel-list");
+      list.innerHTML = fixture.channels.map(ch => `
+        <button class="channel-btn ${ch.id === activeChannel ? "active" : ""}" onclick="selectChannel('${ch.id}')">
+          <span>${ch.name}</span>
+          ${ch.muted ? "<span class='muted-tag' title='Đã tắt thông báo để tránh spam'>🔕</span>" : ""}
+        </button>
+      `).join("");
+    }
+
+    function selectChannel(id) {
+      activeChannel = id;
+      view = "channels";
+      renderChannels();
+      updatePaneHeader();
+      renderMessages();
+    }
+
+    function updatePaneHeader() {
+      const badge = document.getElementById("pane-state-badge");
+      if (view === "board") {
+        document.getElementById("active-channel-name").textContent = "📋 Bảng Bài Tập Cá Nhân";
+        document.getElementById("active-channel-desc").textContent = "Lab Tuần 4 · AI đã tự đồng bộ theo sự kiện";
+        badge.textContent = "AI đã tự cập nhật";
+      } else {
+        const ch = fixture.channels.find(c => c.id === activeChannel);
+        document.getElementById("active-channel-name").textContent = ch.name;
+        document.getElementById("active-channel-desc").textContent = ch.desc + (ch.muted ? " · (Bạn đã tắt thông báo kênh này)" : "");
+        badge.textContent = "AI đang chạy nền";
+      }
+    }
+
+    function renderMessages() {
+      const ch = fixture.channels.find(c => c.id === activeChannel);
+      const msgs = fixture.messages.filter(m => m.channel === activeChannel);
+      let html = `
+        <div class="autosync-notice">
+          <div class="who">
+            <div class="avatar bot">BL</div>
+            <div>
+              <strong>Bot Lớp Học</strong> <span style="color:var(--text-muted); font-size:12px;">Hôm nay · tự động chạy nền</span>
+              <div style="font-size:13px; margin-top:2px;">Đã tự đồng bộ <strong>3 thay đổi hôm nay</strong> vào Bảng Bài Tập của bạn (2 sửa đề/link + 1 xác nhận hạn nộp).</div>
+            </div>
+          </div>
+          <button class="btn btn-success" onclick="openBoard()">Xem Bảng Bài Tập đã đồng bộ →</button>
+        </div>
+      `;
+
+      html += msgs.map(m => `
+        <div class="msg" id="${m.id}">
+          <div class="avatar ${m.role === "Labcoach" ? "coach" : ""}">${m.avatar}</div>
+          <div style="flex:1; min-width:0;">
+            <div class="msg-meta">
+              <span class="msg-author">${m.author}</span>
+              ${m.role === "Labcoach" ? "<span class='badge-labcoach'>Labcoach</span>" : ""}
+              <span class="msg-time">${m.time}</span>
+            </div>
+            <div class="msg-body">${m.text}</div>
+            ${m.thread ? `
+              <div class="thread-box">
+                <div style="font-size:11px; color:#949ba4; margin-bottom:4px;">💬 ${m.thread.count} · Tin mới nhất (${m.thread.time})</div>
+                <strong>${m.thread.author}</strong> <span class="badge-labcoach">Labcoach</span>: ${m.thread.text}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      const area = document.getElementById("messages-area");
+      area.innerHTML = html;
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function openBoard() {
+      view = "board";
+      renderChannels();
+      updatePaneHeader();
+      updateStepBadge();
+      renderBoard();
+    }
+
+    function renderBoard() {
+      const dataset = entries.dataset;
+      const muc3 = entries.muc3;
+
+      const datasetCard = dataset.state === "synced" ? `
+        <div class="sync-card">
+          <div class="sync-card-head">
+            <span class="sync-card-title">🗂 Dataset chạy code</span>
+            <button class="source-chip" onclick="viewSource('msg-4')">🔗 #hoi-dap-lab · 16:30 · Labcoach Minh</button>
+          </div>
+          <div class="diff-box">
+            <div class="diff-line">
+              <span class="diff-tag old">CŨ</span>
+              <span class="diff-old">drive.google.com/dataset_v1.csv</span>
+            </div>
+            <div class="diff-line">
+              <span class="diff-tag new">MỚI</span>
+              <span class="diff-new">drive.google.com/dataset_v2_fixed.csv</span>
+            </div>
+            <div class="diff-note">AI đã tự thay thế vì Labcoach thông báo bản v1 bị thiếu cột header (KeyError: missing_col).</div>
+          </div>
+          <div class="sync-card-actions">
+            <button class="btn btn-danger" onclick="undoEntry('dataset')">↶ Hoàn tác (Undo)</button>
+            <button class="btn" onclick="editEntry('dataset')">✎ Sửa tay</button>
+          </div>
+        </div>
+      ` : `
+        <div class="sync-card undone">
+          <div class="sync-card-head">
+            <span class="sync-card-title">🗂 Dataset chạy code <span style="font-size:11px; color:#ff8a8d;">— ĐÃ HOÀN TÁC</span></span>
+            <button class="source-chip" onclick="viewSource('msg-4')">🔗 #hoi-dap-lab · 16:30 · Labcoach Minh</button>
+          </div>
+          <div class="diff-box">
+            <div class="diff-line">
+              <span class="diff-tag new">HIỆN DÙNG</span>
+              <span class="diff-new">drive.google.com/dataset_v1.csv (bản cũ)</span>
+            </div>
+            <div class="diff-note">Bạn đã hoàn tác về bản cũ. Bản AI đồng bộ (v2_fixed) vẫn được giữ trong Lịch sử phiên bản.</div>
+          </div>
+          <div class="sync-card-actions">
+            <button class="btn btn-primary" onclick="redoEntry('dataset')">↻ Hoàn tác lại (Redo v2_fixed)</button>
+            <button class="btn" onclick="editEntry('dataset')">✎ Sửa tay</button>
+          </div>
+        </div>
+      `;
+
+      const muc3Card = muc3.state === "synced" ? `
+        <div class="sync-card">
+          <div class="sync-card-head">
+            <span class="sync-card-title">📝 Yêu cầu Mục 3 (ẩn trong thread)</span>
+            <button class="source-chip" onclick="viewSource('msg-2')">🔗 #thong-bao · Thread #12 · 14:20 · Labcoach Minh</button>
+          </div>
+          <div class="diff-box">
+            <div class="diff-line">
+              <span class="diff-tag old">CŨ</span>
+              <span class="diff-old">Phân tích trên dữ liệu gốc (file PDF sáng nay)</span>
+            </div>
+            <div class="diff-line">
+              <span class="diff-tag new">MỚI</span>
+              <span class="diff-new">Đổi cột phân tích sang dữ liệu sau khi lọc nhiễu</span>
+            </div>
+            <div class="diff-note">AI đã tự cập nhật từ bình luận của Labcoach trong thread (bỏ bước cũ trong PDF).</div>
+          </div>
+          <div class="sync-card-actions">
+            <button class="btn btn-danger" onclick="undoEntry('muc3')">↶ Hoàn tác (Undo)</button>
+            <button class="btn" onclick="editEntry('muc3')">✎ Sửa tay</button>
+          </div>
+        </div>
+      ` : `
+        <div class="sync-card undone">
+          <div class="sync-card-head">
+            <span class="sync-card-title">📝 Yêu cầu Mục 3 <span style="font-size:11px; color:#ff8a8d;">— ĐÃ HOÀN TÁC</span></span>
+            <button class="source-chip" onclick="viewSource('msg-2')">🔗 #thong-bao · Thread #12 · 14:20 · Labcoach Minh</button>
+          </div>
+          <div class="diff-box">
+            <div class="diff-line">
+              <span class="diff-tag new">HIỆN DÙNG</span>
+              <span class="diff-new">Phân tích trên dữ liệu gốc (file PDF sáng nay)</span>
+            </div>
+            <div class="diff-note">Bạn đã hoàn tác về bản cũ. Bản AI đồng bộ vẫn được giữ trong Lịch sử phiên bản.</div>
+          </div>
+          <div class="sync-card-actions">
+            <button class="btn btn-primary" onclick="redoEntry('muc3')">↻ Hoàn tác lại (Redo)</button>
+            <button class="btn" onclick="editEntry('muc3')">✎ Sửa tay</button>
+          </div>
+        </div>
+      `;
+
+      const html = `
+        <div class="board-wrap">
+          <div class="board-head">
+            <span class="board-title">📋 Bảng Bài Tập Cá Nhân — Lab Tuần 4</span>
+            <span class="badge badge-ok">Đã đồng bộ 3 mục hôm nay</span>
+          </div>
+
+          <div class="expectation-banner">
+            🤖 <strong>Phạm vi AI:</strong> AI chỉ tự cập nhật link / sửa đề <strong>từ tài khoản vai trò Labcoach hoặc TA</strong>; tin của học viên khác không tự sửa bảng của bạn. Đổi deadline hoặc tin chưa chắc chắn → AI sẽ hỏi bạn trước, không tự ghi đè.
+          </div>
+
+          ${datasetCard}
+          ${muc3Card}
+
+          <div class="lock-card">
+            <div class="sync-card-head">
+              <span class="sync-card-title">⏰ Hạn nộp chính thức</span>
+              <button class="source-chip" onclick="viewSource('msg-1')">🔗 #thong-bao · 09:00 · Labcoach Minh</button>
+            </div>
+            <div class="diff-box">
+              <div class="diff-line">
+                <span class="diff-tag new">ĐÃ XÁC NHẬN</span>
+                <span class="diff-new">23:59 thứ Sáu</span>
+              </div>
+              <div class="diff-note">Nguồn chính thức từ Labcoach — AI không tự thay đổi mục này khi chưa có xác nhận mới.</div>
+            </div>
+          </div>
+
+          <div class="check-box">
+            <div class="check-box-title">
+              <span>⚠ Cần bạn tự kiểm tra (AI không tự đồng bộ)</span>
+              <button class="source-chip" onclick="viewSource('msg-6')">🔗 #chat-buoi-hoc · 18:10 · Học viên</button>
+            </div>
+            <div style="font-size:13px; color:#dbdee1;">
+              Có học viên hỏi <em>"hình như dời hạn nộp sang thứ Bảy?"</em> nhưng <strong>chưa có TA/Labcoach xác nhận</strong>.
+              AI <strong>không</strong> tự cập nhật hạn nộp — bạn giữ nguyên <strong>23:59 thứ Sáu</strong> hoặc tự đối chiếu tin gốc.
+            </div>
+            <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn" style="font-size:12px;" onclick="viewSource('msg-6')">Xem tin gốc</button>
+              <button class="btn" style="font-size:12px;" onclick="dismissUncertain()">Đánh dấu đã xem (Ẩn)</button>
+            </div>
+          </div>
+
+          <div class="control-bar">
+            <button class="btn btn-success" onclick="confirmDone()">✓ Xác nhận đủ thông tin — Bắt đầu làm bài</button>
+            <button class="btn" onclick="openHistory()">🕓 Lịch sử phiên bản (Fallback)</button>
+            <button class="btn" onclick="viewChannels()">← Xem lại kênh Discord</button>
+          </div>
+        </div>
+      `;
+
+      const area = document.getElementById("messages-area");
+      area.innerHTML = html;
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function viewChannels() {
+      view = "channels";
+      renderChannels();
+      updatePaneHeader();
+      updateStepBadge();
+      renderMessages();
+    }
+
+    function undoEntry(id) {
+      entries[id].state = "undone";
+      hasInteracted = true;
+      const label = id === "dataset" ? "Dataset (→ dataset_v1.csv)" : "Yêu cầu Mục 3 (→ bản cũ)";
+      versionHistory.unshift({
+        type: "undo",
+        time: "21:05",
+        text: `Bạn đã hoàn tác "${label}". Bản AI đồng bộ vẫn còn trong lịch sử.`,
+      });
+      updateStepBadge();
+      renderBoard();
+    }
+
+    function redoEntry(id) {
+      entries[id].state = "synced";
+      versionHistory.unshift({
+        type: "sync",
+        time: "21:05",
+        text: `Bạn đã hoàn tác lại (Redo) "${id === "dataset" ? "Dataset" : "Yêu cầu Mục 3"}" về bản AI đồng bộ.`,
+      });
+      updateStepBadge();
+      renderBoard();
+    }
+
+    function editEntry(id) {
+      const current = id === "dataset" ? "drive.google.com/dataset_v2_fixed.csv" : "Đổi cột phân tích sang dữ liệu sau khi lọc nhiễu";
+      document.getElementById("modal-title").textContent = "Sửa tay (Edit) — bạn toàn quyền ghi đè";
+      document.getElementById("modal-body").innerHTML = `
+        <p style="margin-bottom:8px;">Giá trị hiện tại: <code>${current}</code></p>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Bạn có thể tự sửa tay. Bản cũ (do AI đồng bộ) sẽ được giữ trong Lịch sử phiên bản.</p>
+        <input id="edit-input" type="text" value="${current}" style="width:100%; background:var(--bg-input); border:1px solid var(--border); color:var(--text); padding:8px; border-radius:6px;" />
+        <div style="display:flex; gap:8px; margin-top:10px; justify-content:flex-end;">
+          <button class="btn" onclick="closeModal()">Huỷ</button>
+          <button class="btn btn-primary" onclick="saveEdit('${id}')">Lưu thay đổi</button>
+        </div>
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function saveEdit(id) {
+      const val = document.getElementById("edit-input").value.trim();
+      if (val) {
+        versionHistory.unshift({
+          type: "undo",
+          time: "21:05",
+          text: `Bạn đã sửa tay "${id === "dataset" ? "Dataset" : "Yêu cầu Mục 3"}": "${val}".`,
+        });
+        hasInteracted = true;
+        updateStepBadge();
+      }
+      closeModal();
+      renderBoard();
+    }
+
+    function dismissUncertain() {
+      document.getElementById("modal-title").textContent = "Đã đánh dấu đã xem";
+      document.getElementById("modal-body").innerHTML = `<p>Bạn đã đánh dấu tin chưa xác thực là đã xem. AI vẫn <strong>không</strong> tự đồng bộ mục này và hạn nộp giữ nguyên 23:59 thứ Sáu.</p>`;
+      document.getElementById("modal").classList.add("open");
+      hasInteracted = true;
+      updateStepBadge();
+    }
+
+    function togglePause() {
+      paused = !paused;
+      hasInteracted = true;
+      const pill = document.getElementById("status-pill");
+      const btn = document.getElementById("pause-btn");
+      const txt = document.getElementById("status-text");
+      if (paused) {
+        pill.textContent = "⏸ Auto-Sync đã TẠM DỪNG";
+        pill.classList.add("paused");
+        btn.textContent = "▶ Bật lại tự đồng bộ";
+        txt.textContent = "AI sẽ không tự cập nhật bảng nữa cho đến khi bạn bật lại.";
+      } else {
+        pill.textContent = "🤖 Auto-Sync đang BẬT";
+        pill.classList.remove("paused");
+        btn.textContent = "⏸ Tạm dừng tự đồng bộ";
+        txt.textContent = "AI đã tự đồng bộ 3 thay đổi hôm nay (chỉ từ Labcoach/TA).";
+      }
+      updateStepBadge();
+    }
+
+    function confirmDone() {
+      hasInteracted = true;
+      updateStepBadge();
+      document.getElementById("modal-title").textContent = "✓ Hoàn tất";
+      document.getElementById("modal-body").innerHTML = `
+        <p>Bạn đã xác nhận đủ thông tin bản mới nhất cho <strong>Lab Tuần 4</strong>.</p>
+        <p style="color:var(--text-muted); font-size:12px;">(Bấm <strong>Reset về ban đầu</strong> ở góc trên nếu muốn thử lại hoặc chuyển sang Option tiếp theo.)</p>
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function openHistory() {
+      hasInteracted = true;
+      updateStepBadge();
+      const items = versionHistory.map(v => `
+        <div class="version-item ${v.type}">
+          <div class="version-time">[${v.time}] · ${v.type === "undo" ? "Thao tác của bạn" : (v.type === "sync" ? "AI tự đồng bộ" : "Khởi tạo")}</div>
+          <div>${v.text}</div>
+        </div>
+      `).join("");
+      document.getElementById("modal-title").textContent = "🕓 Lịch sử phiên bản (Version History)";
+      document.getElementById("modal-body").innerHTML = `
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Mọi bản cũ (kể cả bản AI đã ghi đè) đều được giữ nguyên tại đây để bạn khôi phục bất cứ lúc nào.</p>
+        ${items}
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function viewSource(msgId) {
+      let found = fixture.messages.find(m => m.id === msgId);
+      let title = "Trích dẫn tin nhắn gốc";
+      let body = "";
+      if (found) {
+        title = `Tin gốc · #${found.channel} · ${found.time}`;
+        body = `<p><strong>${found.author}</strong> (${found.role}):</p><p>${found.text}</p>`;
+      } else if (msgId === "msg-2") {
+        const parent = fixture.messages[0];
+        title = `Tin gốc · #thong-bao (Thread bình luận #12) · ${parent.thread.time}`;
+        body = `<p><strong>${parent.thread.author}</strong> (${parent.thread.role}):</p><p>${parent.thread.text}</p>`;
+      }
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = body;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function updateStepBadge() {
+      const el = document.getElementById("step-indicator");
+      if (view === "channels" && !hasInteracted) {
+        el.textContent = "Màn 1/3 · Bối cảnh chung";
+      } else if (view === "board" && !hasInteracted) {
+        el.textContent = "Màn 2/3 · Bảng Bài Tập đã tự đồng bộ";
+      } else {
+        el.textContent = "Màn 3/3 · Kiểm soát & Hoàn tác";
+      }
+    }
+
+    function resetPrototype() {
+      view = "channels";
+      activeChannel = "thong-bao";
+      paused = false;
+      hasInteracted = false;
+      entries.dataset.state = "synced";
+      entries.muc3.state = "synced";
+      versionHistory = [
+        { type: "init", time: "09:00", text: "Khởi tạo Bảng Bài Tập Lab Tuần 4 với hạn nộp 23:59 thứ Sáu (từ #thong-bao · Labcoach Minh)." },
+        { type: "sync", time: "14:20", text: "AI tự đồng bộ \"Yêu cầu Mục 3\" → đổi cột phân tích sang dữ liệu sau lọc nhiễu (Labcoach Minh, Thread #12)." },
+        { type: "sync", time: "16:30", text: "AI tự đồng bộ \"Dataset\" → dataset_v2_fixed.csv (Labcoach Minh, #hoi-dap-lab)." },
+      ];
+      const pill = document.getElementById("status-pill");
+      pill.textContent = "🤖 Auto-Sync đang BẬT";
+      pill.classList.remove("paused");
+      document.getElementById("pause-btn").textContent = "⏸ Tạm dừng tự đồng bộ";
+      document.getElementById("status-text").textContent = "AI đã tự đồng bộ 3 thay đổi hôm nay (chỉ từ Labcoach/TA).";
+      updateStepBadge();
+      renderChannels();
+      updatePaneHeader();
+      renderMessages();
+    }
+
+    resetPrototype();
+  </script>
+</body>
+</html>
