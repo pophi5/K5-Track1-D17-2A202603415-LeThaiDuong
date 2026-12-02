@@ -1,10 +1,12 @@
 # Chặng 4 · Build Ba Micro-Prototype *(80 phút)*
 
-Mỗi thành viên dựng **2–3 màn hình/trạng thái** tập trung đúng vào điểm tương tác then chốt, dùng chung **70% bối cảnh Discord lớp học & bộ 6 tin nhắn mẫu (Data Fixture)** tại [../three-option-design-sheet.md](../three-option-design-sheet.md).
+Cả 3 Option dùng chung **70% bối cảnh Discord & bộ 6 tin nhắn mẫu** trong thư mục `shared/`:
+- [shared/discord-base.css](./shared/discord-base.css) — Giao diện Discord nền dùng chung (đảm bảo không có option nào "đẹp hơn" lấn át 2 option kia)
+- [shared/fixture.js](./shared/fixture.js) — Dữ liệu 6 tin nhắn mẫu cố định cho Lab Tuần 4
 
-## Phân công thư mục (tránh merge conflict)
-- `option-a/` — **Lê Thái Dương (`2A202603415`):** Lệnh `/tim-bai` (Tự trị thấp — Pull)
-- `option-b/` — **Đàm Hồng Thái (`2A202603927`):** Tóm tắt 21:00 qua DM + Preview/Edit/Lưu (Tự trị trung bình)
-- `option-c/` — **Phạm Quang Trường (`2A202603378`):** Tự động đồng bộ Bảng Bài Tập + Cảnh báo Diff + Undo (Tự trị cao)
+## Phân công 3 Option (mỗi người làm đúng thư mục của mình — 0% conflict)
+- `option-a/` — **Lê Thái Dương (`2A202603415`):** [option-a/index.html](./option-a/index.html) + [option-a/annotation.md](./option-a/annotation.md) *(Đã dựng sẵn mẫu 70/30)*
+- `option-b/` — **Đàm Hồng Thái (`2A202603927`):** Copy `option-a/index.html` sang `option-b/index.html`, giữ nguyên `../shared/discord-base.css` + `../shared/fixture.js`, chỉ thay 30% tương tác thành **DM Tóm tắt 21:00 + Preview / Edit / Lưu / Bỏ qua**.
+- `option-c/` — **Phạm Quang Trường (`2A202603378`):** Copy `option-a/index.html` sang `option-c/index.html`, giữ nguyên `../shared/discord-base.css` + `../shared/fixture.js`, chỉ thay 30% tương tác thành **Bảng Bài Tập Tự Động Đồng Bộ + Cảnh báo Diff (Cũ → Mới) + Nút Hoàn tác (Undo) & Lịch sử phiên bản**.
 
-*(Lưu ý: Không dựng full app, không làm đăng nhập, không nối API thật — dùng dữ liệu mẫu cố định để sẵn sàng test chéo A/B/C trong 15 phút cuối sprint.)*
+*(Mở trực tiếp file `index.html` bằng trình duyệt hoặc bật GitHub Pages để lấy link công khai dán vào `../prototype-link.md`.)*

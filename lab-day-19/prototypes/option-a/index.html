@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option A (/tim-bai) — Micro-Prototype · Nhóm LeThaiDuong</title>
+  <link rel="stylesheet" href="../shared/discord-base.css" />
+  <style>
+    .cmd-bar-wrap {
+      padding: 12px 18px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-main);
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .chip {
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid var(--brand);
+      color: #c9cdfb;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip:hover { background: var(--brand); color: #fff; }
+    .cmd-form {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .cmd-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .expectation-note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    /* AI Result Card (Screen 3) */
+    .ai-card {
+      background: #232428;
+      border: 1px solid var(--brand);
+      border-left: 4px solid var(--brand);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ai-row {
+      background: #2b2d31;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .ai-row.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .row-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .source-chip {
+      background: #383a40;
+      border: 1px solid #4e5058;
+      color: #c9cdfb;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .source-chip:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .scan-box {
+      background: #232428;
+      border: 1px dashed var(--brand);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .done-banner {
+      background: rgba(35, 165, 90, 0.16);
+      border: 1px solid var(--green);
+      color: #b7f5cf;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Self-guided Top Banner + Reset Path -->
+  <header class="task-banner">
+    <div class="task-info">
+      <span class="badge badge-option">Option A · Lệnh /tim-bai</span>
+      <span id="step-indicator" class="badge badge-step">Màn 1/3 · Bối cảnh chung</span>
+      <span id="task-text" style="font-size:13px; color:#dbdee1;"></span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="resetPrototype()">↻ Reset về ban đầu</button>
+    </div>
+  </header>
+
+  <div class="discord-shell">
+    <!-- Left Channel Sidebar (70% Invariant) -->
+    <aside class="sidebar">
+      <div class="server-header">
+        AI.20K · Cohort 5
+        <div class="server-sub" id="scenario-time">Thứ Năm · 21:00</div>
+      </div>
+      <div class="channel-group">
+        <div class="channel-group-title">Kênh lớp học (3 kênh)</div>
+        <div id="channel-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main Discord Pane -->
+    <main class="main-pane">
+      <div class="channel-header">
+        <div>
+          <div class="channel-title" id="active-channel-name"># thong-bao</div>
+          <div class="channel-desc" id="active-channel-desc"></div>
+        </div>
+        <span class="badge badge-step">AI đang im lặng chờ lệnh</span>
+      </div>
+
+      <!-- Messages + Dynamic AI Output -->
+      <div class="messages-area" id="messages-area"></div>
+
+      <!-- Bottom Command Input (Option A Critical Interaction) -->
+      <div class="cmd-bar-wrap">
+        <div class="quick-chips">
+          <span style="font-size:12px; color:var(--text-muted); align-self:center;">Gợi ý lệnh nhanh:</span>
+          <button type="button" class="chip" onclick="runCommand('/tim-bai lab-tuan-4')">/tim-bai lab-tuan-4</button>
+          <button type="button" class="chip" onclick="openFallbackModal()">Tìm thủ công trên Discord</button>
+        </div>
+        <form class="cmd-form" onsubmit="handleFormSubmit(event)">
+          <input
+            id="cmd-input"
+            class="cmd-input"
+            type="text"
+            placeholder="Gõ lệnh /tim-bai lab-tuan-4 để AI gom tài liệu & bản sửa đề..."
+          />
+          <button type="submit" class="btn btn-primary">Gửi lệnh</button>
+        </form>
+        <div class="expectation-note">
+          ℹ <strong>Phạm vi AI:</strong> Chỉ tìm trong 3 kênh lớp học &amp; thread 7 ngày qua; không tự báo khi có sửa đề mới và không thay thế xác nhận từ TA.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Evidence Source Viewer / Discord Native Search Fallback -->
+  <div id="modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="modal-title">Tin nhắn gốc</strong>
+        <button class="btn" onclick="closeModal()">Đóng</button>
+      </div>
+      <div id="modal-body" style="color:#dbdee1; font-size:13px;"></div>
+    </div>
+  </div>
+
+  <script src="../shared/fixture.js"></script>
+  <script>
+    let activeChannel = "thong-bao";
+    let scanTimer = null;
+    let aiState = "idle"; // idle | scanning | result | stopped | confirmed
+    let hiddenUnverified = false;
+
+    const fixture = window.LAB19_FIXTURE;
+    document.getElementById("task-text").textContent = fixture.scenario.taskText;
+    document.getElementById("scenario-time").textContent = fixture.scenario.timeLabel;
+
+    function renderChannels() {
+      const list = document.getElementById("channel-list");
+      list.innerHTML = fixture.channels.map(ch => `
+        <button class="channel-btn ${ch.id === activeChannel ? "active" : ""}" onclick="selectChannel('${ch.id}')">
+          <span>${ch.name}</span>
+          ${ch.muted ? "<span class='muted-tag' title='Đã tắt thông báo để tránh spam'>🔕</span>" : ""}
+        </button>
+      `).join("");
+    }
+
+    function selectChannel(id) {
+      activeChannel = id;
+      renderChannels();
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const ch = fixture.channels.find(c => c.id === activeChannel);
+      document.getElementById("active-channel-name").textContent = ch.name;
+      document.getElementById("active-channel-desc").textContent = ch.desc + (ch.muted ? " · (Bạn đã tắt thông báo kênh này)" : "");
+
+      const msgs = fixture.messages.filter(m => m.channel === activeChannel);
+      let html = msgs.map(m => `
+        <div class="msg" id="${m.id}">
+          <div class="avatar ${m.role === "Labcoach" ? "coach" : ""}">${m.avatar}</div>
+          <div style="flex:1; min-width:0;">
+            <div class="msg-meta">
+              <span class="msg-author">${m.author}</span>
+              ${m.role === "Labcoach" ? "<span class='badge-labcoach'>Labcoach</span>" : ""}
+              <span class="msg-time">${m.time}</span>
+            </div>
+            <div class="msg-body">${m.text}</div>
+            ${m.thread ? `
+              <div class="thread-box">
+                <div style="font-size:11px; color:#949ba4; margin-bottom:4px;">💬 ${m.thread.count} · Tin mới nhất (${m.thread.time})</div>
+                <strong>${m.thread.author}</strong> <span class="badge-labcoach">Labcoach</span>: ${m.thread.text}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      // Screen 2: Scanning with Stop button
+      if (aiState === "scanning") {
+        html += `
+          <div class="scan-box">
+            <div>
+              <strong>✦ Bot Lớp Học đang quét 3 kênh &amp; 12 bình luận trong thread...</strong>
+              <div style="font-size:12px; color:var(--text-muted);">Lệnh: <code>/tim-bai lab-tuan-4</code></div>
+            </div>
+            <button class="btn btn-danger" onclick="stopScan()">■ Dừng tìm (Stop)</button>
+          </div>
+        `;
+      }
+
+      if (aiState === "stopped") {
+        html += `
+          <div class="ai-card" style="border-color:#949ba4;">
+            <div><strong>Đã dừng tìm kiếm theo yêu cầu.</strong> Dữ liệu của bạn không bị thay đổi.</div>
+            <div class="control-bar">
+              <button class="btn btn-primary" onclick="runCommand('/tim-bai lab-tuan-4')">Chạy lại /tim-bai</button>
+              <button class="btn" onclick="openFallbackModal()">Mở tìm kiếm gốc của Discord</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Screen 3: Structured Result + Evidence + Uncertainty + Recovery
+      if (aiState === "result" || aiState === "confirmed") {
+        html += `
+          <div class="ai-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <strong>✦ Kết quả lệnh <code>/tim-bai lab-tuan-4</code></strong>
+                <span class="badge badge-ok" style="margin-left:6px;">Đã quét 3 kênh · 12 bình luận thread</span>
+              </div>
+              <span style="font-size:11px; color:var(--text-muted);">Chỉ hiển thị cho bạn (Ephemeral)</span>
+            </div>
+
+            <div class="ai-row">
+              <div class="row-head">
+                <strong>1. Link dataset bản mới nhất (đã sửa lỗi)</strong>
+                <button class="source-chip" onclick="viewSource('msg-4')">🔗 #hoi-dap-lab · 16:30 · Labcoach</button>
+              </div>
+              <div><span class="link-fake" onclick="alert('Mở file: drive.google.com/dataset_v2_fixed.csv')">drive.google.com/dataset_v2_fixed.csv</span> <span style="color:var(--text-muted); font-size:12px;">(thay thế bản v1 bị thiếu cột header)</span></div>
+            </div>
+
+            <div class="ai-row">
+              <div class="row-head">
+                <strong>2. Cập nhật yêu cầu đề bài (ẩn trong thread)</strong>
+                <button class="source-chip" onclick="viewSource('msg-2')">🔗 #thong-bao · Thread #12 · 14:20 · Labcoach</button>
+              </div>
+              <div><strong>Mục 3:</strong> Đổi cột phân tích sang <strong>dữ liệu sau khi lọc nhiễu</strong> (bỏ bước cũ trong file PDF sáng nay).</div>
+            </div>
+
+            <div class="ai-row">
+              <div class="row-head">
+                <strong>3. Hạn nộp chính thức</strong>
+                <button class="source-chip" onclick="viewSource('msg-1')">🔗 #thong-bao · 09:00 · Labcoach</button>
+              </div>
+              <div><strong>23:59 thứ Sáu</strong></div>
+            </div>
+
+            ${!hiddenUnverified ? `
+              <div class="ai-row warn">
+                <div class="row-head">
+                  <span class="badge badge-warn">⚠ Độ tự tin thấp · Chưa xác thực</span>
+                  <button class="source-chip" onclick="viewSource('msg-6')">🔗 #chat-buoi-hoc · 18:10 · Học viên</button>
+                </div>
+                <div style="font-size:13px;">Có học viên hỏi <em>"hình như dời hạn sang thứ Bảy?"</em> nhưng <strong>chưa có TA/Labcoach xác nhận</strong>. Bạn nên bám theo hạn 23:59 thứ Sáu hoặc bấm xem tin gốc.</div>
+                <div style="margin-top:6px;">
+                  <button class="btn" style="font-size:12px; padding:3px 8px;" onclick="dismissUnverified()">Đánh dấu không liên quan (Ẩn)</button>
+                </div>
+              </div>
+            ` : `<div style="font-size:12px; color:var(--text-muted);">Đã ẩn tin chưa xác thực. <span class="link-fake" onclick="hiddenUnverified=false; renderMessages();">Hoàn tác (Hiện lại)</span></div>`}
+
+            ${aiState === "confirmed" ? `
+              <div class="done-banner">
+                ✓ Bạn đã xác nhận đủ thông tin bản mới nhất cho <strong>Lab Tuần 4</strong>. (Bấm <strong>Reset về ban đầu</strong> ở góc trên nếu muốn thử lại hoặc chuyển sang Option tiếp theo.)
+              </div>
+            ` : ""}
+
+            <div class="control-bar">
+              <button class="btn btn-success" onclick="confirmDone()">✓ Xác nhận đủ thông tin — Bắt đầu làm bài</button>
+              <button class="btn" onclick="openFallbackModal()">Mở tìm kiếm gốc của Discord (Fallback)</button>
+              <button class="btn" onclick="resetPrototype()">↻ Reset</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const area = document.getElementById("messages-area");
+      area.innerHTML = html;
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function updateStepBadge() {
+      const el = document.getElementById("step-indicator");
+      if (aiState === "idle") el.textContent = "Màn 1/3 · Bối cảnh chung";
+      else if (aiState === "scanning" || aiState === "stopped") el.textContent = "Màn 2/3 · Tương tác /tim-bai";
+      else el.textContent = "Màn 3/3 · Kết quả & Kiểm soát";
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const val = document.getElementById("cmd-input").value.trim() || "/tim-bai lab-tuan-4";
+      runCommand(val);
+    }
+
+    function runCommand(cmd) {
+      document.getElementById("cmd-input").value = cmd;
+      clearTimeout(scanTimer);
+      aiState = "scanning";
+      updateStepBadge();
+      renderMessages();
+      scanTimer = setTimeout(() => {
+        if (aiState === "scanning") {
+          aiState = "result";
+          updateStepBadge();
+          renderMessages();
+        }
+      }, 900);
+    }
+
+    function stopScan() {
+      clearTimeout(scanTimer);
+      aiState = "stopped";
+      updateStepBadge();
+      renderMessages();
+    }
+
+    function dismissUnverified() {
+      hiddenUnverified = true;
+      renderMessages();
+    }
+
+    function confirmDone() {
+      aiState = "confirmed";
+      updateStepBadge();
+      renderMessages();
+    }
+
+    function viewSource(msgId) {
+      let found = fixture.messages.find(m => m.id === msgId);
+      let title = "Trích dẫn tin nhắn gốc";
+      let body = "";
+      if (found) {
+        title = `Tin gốc · #${found.channel} · ${found.time}`;
+        body = `<p><strong>${found.author}</strong> (${found.role}):</p><p>${found.text}</p>`;
+      } else if (msgId === "msg-2") {
+        const parent = fixture.messages[0];
+        title = `Tin gốc · #thong-bao (Thread bình luận #12) · ${parent.thread.time}`;
+        body = `<p><strong>${parent.thread.author}</strong> (${parent.thread.role}):</p><p>${parent.thread.text}</p>`;
+      }
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = body;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function openFallbackModal() {
+      document.getElementById("modal-title").textContent = "Đường thoát hiểm · Tìm kiếm gốc của Discord";
+      document.getElementById("modal-body").innerHTML = `
+        <p>Từ khóa đã điền sẵn: <code>in:hoi-dap-lab in:thong-bao "Lab Tuần 4" OR "dataset"</code></p>
+        <p style="color:var(--text-muted);">Bạn có thể tự đối chiếu trực tiếp toàn bộ tin nhắn gốc trên 3 kênh mà không phụ thuộc vào bản tóm tắt của AI.</p>
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function resetPrototype() {
+      clearTimeout(scanTimer);
+      activeChannel = "thong-bao";
+      aiState = "idle";
+      hiddenUnverified = false;
+      document.getElementById("cmd-input").value = "";
+      updateStepBadge();
+      renderChannels();
+      renderMessages();
+    }
+
+    resetPrototype();
+  </script>
+</body>
+</html>
