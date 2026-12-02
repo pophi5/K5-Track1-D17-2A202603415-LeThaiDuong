@@ -131,11 +131,11 @@
     <!-- Left Channel Sidebar (70% Invariant) -->
     <aside class="sidebar">
       <div class="server-header">
-        AI.20K · Cohort 5
+        <span id="server-name">[L34] AI20K Build Phase - Cohort 5</span>
         <div class="server-sub" id="scenario-time">Thứ Năm · 21:00</div>
       </div>
       <div class="channel-group">
-        <div class="channel-group-title">Kênh lớp học (3 kênh)</div>
+        <div class="channel-group-title">#Build &amp; Cộng đồng</div>
         <div id="channel-list"></div>
       </div>
     </aside>
@@ -144,10 +144,13 @@
     <main class="main-pane">
       <div class="channel-header">
         <div>
-          <div class="channel-title" id="active-channel-name"># thong-bao</div>
+          <div class="channel-title" id="active-channel-name">📢 -thông-báo</div>
           <div class="channel-desc" id="active-channel-desc"></div>
         </div>
-        <span class="badge badge-step">AI đang im lặng chờ lệnh</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge badge-step">AI đang im lặng chờ lệnh</span>
+          <button class="discord-search-pill" onclick="openFallbackModal()">🔍 Tìm kiếm [L34] AI20K...</button>
+        </div>
       </div>
 
       <!-- Messages + Dynamic AI Output -->

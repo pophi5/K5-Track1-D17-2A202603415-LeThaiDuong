@@ -1,17 +1,17 @@
 // Shared 70% Invariant Data Fixture — Lab Day 19 (LeThaiDuong)
-// Cả 3 Option A, B, C bắt buộc dùng chung đúng bộ 6 tin nhắn mẫu này.
+// Cả 3 Option A, B, C dùng chung đúng bộ 6 tin nhắn mẫu và tên kênh thật của server lớp.
 
 window.LAB19_FIXTURE = {
   scenario: {
     timeLabel: "Thứ Năm · 21:00",
-    course: "AI.20K · Cohort 5 (Track 1)",
+    course: "[L34] AI20K Build Phase - Cohort 5",
     taskText:
       "Nhiệm vụ: Tìm đúng link dataset bản mới nhất, kiểm tra mục yêu cầu vừa được Labcoach sửa trong thread và xác nhận hạn nộp chính xác cho Lab Tuần 4."
   },
   channels: [
-    { id: "thong-bao", name: "# thong-bao", desc: "Thông báo chính thức từ Giảng viên / Labcoach", muted: false },
-    { id: "hoi-dap-lab", name: "# hoi-dap-lab", desc: "Hỏi đáp bài tập & báo lỗi dữ liệu", muted: true },
-    { id: "chat-buoi-hoc", name: "# chat-buoi-hoc", desc: "Trao đổi trong buổi học (nhiều tin nhắn)", muted: true }
+    { id: "thong-bao", group: "#Build", name: "📢 -thông-báo", desc: "Thông báo chính thức từ Giảng viên / Labcoach", muted: false },
+    { id: "hoi-dap-lab", group: "CỘNG ĐỒNG", name: "🙋 -hỏi-đáp", desc: "Hỏi đáp bài tập & báo lỗi dữ liệu", muted: true },
+    { id: "chat-buoi-hoc", group: "CỘNG ĐỒNG", name: "💬 -chung", desc: "Trao đổi chung của lớp (nhiều tin nhắn)", muted: true }
   ],
   messages: [
     {
